@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>意大利电子烟口味矩阵看板 · SAPORI D'ITALIA</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7f7f4;color:#2c2c2a;line-height:1.6;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+header{background:#fff;border:0.5px solid #e3e1d8;border-radius:12px;padding:20px 24px;margin-bottom:16px}
+header h1{font-size:18px;font-weight:500;color:#7a1f1f}
+header p{font-size:13px;color:#5f5e5a;margin-top:4px}
+header .vtag{display:inline-block;font-size:11px;color:#fff;background:#7a1f1f;padding:2px 10px;border-radius:10px;margin-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+nav a{font-size:11px;color:#a43c3c;text-decoration:none;padding:4px 9px;border:0.5px solid #d3d1c7;border-radius:6px;background:#fff}
+nav a:hover{background:#fdefe7}
+.phase{margin:22px 0 4px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;letter-spacing:0.5px}
+.phase.research{background:#eef2f6;border:0.5px solid #cdd9e3;color:#2c587a}
+.phase.strategy{background:#f3ecf6;border:0.5px solid #d9c7e3;color:#5a2c7a}
+.phase.portfolio{background:#fdf3e6;border:0.5px solid #ecd2a8;color:#7a4a12}
+.phase.exec{background:#eef6ea;border:0.5px solid #cfe3c4;color:#2f5d18}
+section{background:#fff;border:0.5px solid #e3e1d8;border-radius:12px;padding:20px 24px;margin-bottom:16px}
+section h2{font-size:15px;font-weight:500;color:#7a1f1f;margin-bottom:4px;border-left:3px solid #c4703e;padding-left:10px}
+section .desc{font-size:12px;color:#888780;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 10px;text-align:center;border:0.5px solid #e3e1d8}
+th{background:#f8f0ea;color:#444441;font-weight:500}
+td.name{text-align:left;font-weight:500;color:#2c2c2a}
+td.sku{text-align:left;font-size:11px;color:#888780}
+.heat-0{background:#faf3ef}
+.heat-1{background:#fbe9dc}
+.heat-2{background:#f7d9be}
+.heat-3{background:#efbf8f}
+.heat-4{background:#d98f4a;color:#fff}
+.heat-5{background:#a3541f;color:#fff}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px}
+.ok{background:#eaf3de;color:#3b6d11}
+.warn{background:#faeeda;color:#854f0b}
+.no{background:#fcebeb;color:#a32d2d}
+.chart-box{position:relative;width:100%;height:380px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc label{display:block;font-size:12px;color:#5f5e5a;margin-bottom:4px}
+.calc input{width:100%;padding:8px 10px;border:0.5px solid #d3d1c7;border-radius:6px;font-size:13px;background:#fff}
+.calc .out{background:#f8f0ea;border-radius:8px;padding:14px}
+.calc .out div{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:0.5px dashed #d3d1c7}
+.calc .out div:last-child{border-bottom:none;font-weight:500;color:#7a1f1f}
+.trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.trend{background:#fff;border:0.5px solid #d3d1c7;border-radius:8px;padding:14px}
+.trend h4{font-size:13px;font-weight:500;color:#7a1f1f;margin-bottom:6px}
+.trend .hot{font-size:11px;color:#a3541f;background:#fbe9dc;display:inline-block;padding:1px 8px;border-radius:10px;margin-bottom:6px}
+.trend p{font-size:12px;color:#5f5e5a}
+.timeline{position:relative;padding:10px 0}
+.tl-track{display:flex;gap:8px;flex-wrap:wrap}
+.tl-node{flex:1;min-width:160px;background:#f8f0ea;border-radius:8px;padding:12px;border-top:3px solid #c4703e}
+.tl-node.p0{border-top-color:#1d9e75}
+.tl-node.p1{border-top-color:#ba7517}
+.tl-node.p2{border-top-color:#8a4a9e}
+.tl-node.ex{border-top-color:#3a6d80}
+.tl-node h4{font-size:12px;font-weight:500;color:#7a1f1f;margin-bottom:6px}
+.tl-node p{font-size:11px;color:#5f5e5a}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.bottle{background:#fff;border:0.5px solid #d3d1c7;border-radius:8px;padding:14px;position:relative;border-top:4px solid #d98f4a}
+.bottle .brand{font-size:11px;color:#888780;letter-spacing:1px}
+.bottle .skuname{font-size:14px;font-weight:500;color:#7a1f1f;margin:4px 0}
+.bottle .spec{font-size:11px;color:#5f5e5a}
+.bottle .alg{margin-top:8px;padding:6px 8px;background:#fcebeb;border:0.5px solid #f7c1c1;border-radius:4px;font-size:10px;color:#a32d2d;font-weight:500}
+.bottle .noalg{margin-top:8px;font-size:10px;color:#888780}
+.bottle .ice{margin-top:8px;padding:6px 8px;background:#eaf3f5;border:0.5px solid #c1d8e0;border-radius:4px;font-size:10px;color:#3a6d80;font-weight:500}
+.note{background:#fdefe7;border-left:3px solid #c4703e;padding:10px 14px;font-size:12px;color:#6b4a2a;border-radius:0 8px 8px 0;margin:12px 0}
+.perfume-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.perfume{background:#fff;border:0.5px solid #d3d1c7;border-radius:8px;padding:14px;border-top:4px solid #c4703e}
+.perfume.p0{border-top-color:#1d9e75}
+.perfume.p1{border-top-color:#ba7517}
+.perfume.p2{border-top-color:#8a4a9e}
+.perfume.ex{border-top-color:#3a6d80}
+.perfume .p-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.perfume .p-sku{font-size:10px;color:#888780;letter-spacing:1px;background:#f8f0ea;padding:2px 6px;border-radius:4px}
+.perfume .p-name{font-size:14px;font-weight:500;color:#7a1f1f}
+.perfume .p-desc{font-size:11px;color:#5f5e5a;margin:6px 0 8px}
+.perfume .p-notes{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.perfume .p-notes div{font-size:11px;color:#444441;background:#faf5ef;border-radius:6px;padding:5px 8px}
+.perfume .p-notes b{color:#a3541f;font-weight:500;margin-right:4px}
+.perfume .p-key{font-size:11px;color:#5f5e5a;margin-bottom:6px;line-height:1.5}
+.perfume .p-key b{color:#7a1f1f}
+.perfume .p-tip{font-size:11px;color:#6b4a2a;background:#fdefe7;border-left:3px solid #c4703e;border-radius:0 6px 6px 0;padding:6px 8px}
+.perfume .p-tip b{color:#7a1f1f}
+footer{font-size:11px;color:#888780;text-align:center;padding:8px 0 20px}
+.region{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.region .r{background:#faf5ef;border:0.5px solid #e3e1d8;border-radius:8px;padding:10px 12px}
+.region .r b{color:#7a1f1f;font-size:12.5px}
+.region .r span{display:block;font-size:11px;color:#5f5e5a;margin-top:3px}
+/* 故事线专用 */
+.storyline{background:#fbf6f0;border:0.5px solid #e0d3c4;border-left:4px solid #c4703e;border-radius:10px;padding:14px 16px;margin:12px 0}
+.storyline h3{font-size:14px;color:#7a1f1f;margin-bottom:4px}
+.storyline .lead{font-size:12px;color:#5f5e5a;line-height:1.75;margin-bottom:8px}
+.storyline .pill{display:inline-block;font-size:10.5px;color:#7a1f1f;background:#f3e3d6;padding:2px 8px;border-radius:10px;margin:2px 4px 2px 0}
+.storyline .anchor{font-size:11px;color:#1d9e75;background:#eaf3de;padding:2px 8px;border-radius:10px;font-weight:500}
+.fam th{background:#f3e9df}
+.fam td.story{text-align:left;font-size:11px;color:#5f5e5a;background:#fbf6f0}
+.banner{background:#eef6ea;border:0.5px solid #cfe3c4;border-left:4px solid #1d9e75;border-radius:8px;padding:10px 14px;font-size:12px;color:#2f5d18;margin:12px 0}
+.banner b{color:#1d9e75}
+.banner.amber{background:#fdf3e6;border-color:#ecd2a8;border-left-color:#ba7517;color:#6b4a2a}
+.banner.amber b{color:#ba7517}
+.ov-table th{background:#f3e9df}
+.ov-table td{font-size:11.5px}
+.line-pill{display:inline-block;font-size:10px;color:#fff;padding:2px 7px;border-radius:10px;font-weight:500}
+.lp-fruit{background:#a3541f}
+.lp-auth{background:#3a6d80}
+.lp-crem{background:#6b4a2a}
+.lp-ment{background:#2c7a6a}
+.lp-coffee{background:#5a3a2a}
+.lp-nut{background:#9a6a2a}
+.lp-herb{background:#4a7d3a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>意大利电子烟口味矩阵看板</h1>
+<p>SAPORI D'ITALIA（品牌占位）· 开放式换弹（类 OXVA）/ 10ml 尼古丁盐瓶装油 · 生成于 2026-09-16 · 数据来源：意大利市场三轮深度调研（水果/烟草已深调，咖啡甜品/坚果/草本餐后酒本轮补强）</p>
+<span class="vtag">v3.0 · 重构为「调研→故事线→矩阵+节奏→调香手册」四层；凝练 7 条故事线覆盖全矩阵</span>
+<nav>
+<a href="#s1">① 现存热销</a><a href="#s2">② 跨界趋势</a><a href="#s3">③ 文化地图</a><a href="#s4">④ 论坛口碑</a>
+<a href="#s5">⑤ 深调·水果</a><a href="#s6">⑥ 深调·烟草</a><a href="#s7">⑦ 深调·咖啡甜品</a><a href="#s8">⑧ 深调·坚果</a><a href="#s9">⑨ 深调·草本酒</a>
+<a href="#s10">⑩ 故事线总览</a><a href="#s11">⑪ 果园线</a><a href="#s12">⑫ 本真烟草</a><a href="#s13">⑬ 甜润烟草</a><a href="#s14">⑭ 薄荷烟草</a>
+<a href="#s15">⑮ 咖啡甜品</a><a href="#s16">⑯ 坚果工坊</a><a href="#s17">⑰ 草本餐后酒</a>
+<a href="#s18">⑱ SKU 矩阵</a><a href="#s19">⑲ 风味雷达</a><a href="#s20">⑳ 合规闸门</a><a href="#s21">㉑ 毛利计算器</a>
+<a href="#s22">㉒ 上市节奏</a><a href="#s23">㉓ 标签 mockup</a><a href="#s24">㉔ 调香手册</a>
+</nav>
+</header>
+
+<!-- ============ 调研层 ============ -->
+<div class="phase research">▌ 调研层 · 信息比对与市场验证（决策依据）</div>
+
+<!-- S1 现存热销 -->
+<section id="s1">
+<h2>① 现存市场热销口味（市场验证观察）</h2>
+<p class="desc">基于意大利电商榜单（Svapoebasta / Vaporoso / 01 Vape 等）与行业报告。全球锚点 Strawberry Ice 约占全球销量 42%。意大利本土榜单明显甜品/奶油/坚果/甘草偏重；烟草线呈"真实还原派 + 奶香甜润派"双主轴——RY4 是奶香派国民级单品，但非全貌。</p>
+<table>
+<thead><tr><th>观察口味</th><th>品类</th><th>意大利关联</th><th>市场信号</th><th>来源/依据</th></tr></thead>
+<tbody>
+<tr><td class="name">Strawberry Ice 草莓冰</td><td>果味冰</td><td><span class="badge ok">通用</span></td><td><span class="badge ok">全球销冠 ~42%</span></td><td class="sku">Vapsolo 2025 行业报告</td></tr>
+<tr><td class="name">Liquirizia 甘草</td><td>草本甜</td><td><span class="badge no">意国民</span></td><td><span class="badge ok">高复购·口粮</span></td><td class="sku">Svapoebasta Top10 / 01 Vape 8 评</td></tr>
+<tr><td class="name">Caramello / Salato 焦糖·咸焦糖</td><td>甜品</td><td><span class="badge warn">中</span></td><td><span class="badge ok">电商高分</span></td><td class="sku">Vaporoso Croccantissimo 93%</td></tr>
+<tr><td class="name">Espresso / Tiramisù 咖啡·提拉米苏</td><td>咖啡甜品</td><td><span class="badge no">强</span></td><td><span class="badge ok">招牌</span></td><td class="sku">FlavourArt / VaporArt 主打</td></tr>
+<tr><td class="name">Gianduia & Nocciola 榛子可可</td><td>坚果可可</td><td><span class="badge no">强</span></td><td><span class="badge ok">高分组合</span></td><td class="sku">Vaporoso Escobar / Enjoy Svapo</td></tr>
+<tr><td class="name">Mediterranean Citrus 地中海柑橘</td><td>柑橘</td><td><span class="badge no">强</span></td><td><span class="badge ok">产地自豪</span></td><td class="sku">Amalfi 柠檬 / 西西里血橙</td></tr>
+<tr><td class="name">RY4 烟草+焦糖+香草</td><td>烟草甜润</td><td><span class="badge no">奶香国民</span></td><td><span class="badge ok">国民级单品</span></td><td class="sku">FlavourArt RY4 4.9★/ Vaporart</td></tr>
+<tr><td class="name">Virginia / Malby 干爽烟草</td><td>烟草本真</td><td><span class="badge no">替烟基座</span></td><td><span class="badge ok">高忠诚·口粮</span></td><td class="sku">La Tabaccheria / Vaporart Malby</td></tr>
+<tr><td class="name">Tobacco + Caramel/Vanilla 烟草复合</td><td>烟草复合</td><td><span class="badge warn">替烟刚需</span></td><td><span class="badge ok">高评分</span></td><td class="sku">Vaporoso One Up 100% / Ronin 78%</td></tr>
+</tbody>
+</table>
+<div class="note">💡 关键洞察：意大利榜单与"纯果冰全球盘"明显不同——<b>甜品/坚果/咖啡/甘草/奶香烟草</b>权重更高；但烟草消费的另一半是<b>干爽本真派（Virginia / Malby / Latakia / Kentucky）</b>，服务替烟刚需。这是本地化差异空间，也是与欧洲其他国家（如果味冰主导）形成区隔的机会。</div>
+</section>
+
+<!-- S2 跨界趋势 -->
+<section id="s2">
+<h2>② 跨界趋势借鉴（意大利食品饮料 2025–2026）</h2>
+<p class="desc">四大已验证跨界趋势，直接移植为电子烟风味。意大利冰淇淋/甜点产业是全球风向标（SIGEP 2026）。</p>
+<div class="trends">
+<div class="trend"><span class="hot">🔥 第一热点</span><h4>开心果 Pistachio（Bronte）</h4><p>已从经典口味升级为"文化现象级"：2026 年 Algida/Sammontana/Motta/Magnum 全线开心果新品；Dubai Chocolate（开心果+千丝酥）TikTok 爆红引全球开心果短缺。→ 开心果奶油 / 开心果巧克力脆 / 开心果+橙花</p></div>
+<div class="trend"><span class="hot">🇮🇹 国民风味</span><h4>咖啡 & 甜点 Espresso / Tiramisù</h4><p>意式浓缩发源地，咖啡是国民仪式；提拉米苏国民甜点（全球第一意甜）。→ Espresso / Caffè Corretto / Tiramisù 具天然文化正当性。</p></div>
+<div class="trend"><span class="hot">🍫 坚果可可</span><h4>Gianduia 榛子可可（皮埃蒙特）</h4><p>Tonda Gentile 榛子 + 可可的国民组合；电商评分稳定高分。→ 榛子可可 / 果仁糖 praliné / 榛子+樱桃。</p></div>
+<div class="trend"><span class="hot">🍋 产地自豪</span><h4>地中海柑橘 & 乳清甜点</h4><p>Amalfi 柠檬、西西里血橙、ricotta 乳清（cannoli / cassata）；Granita 冰沙（柠檬/杏仁/咖啡）。→ 柑橘 / 乳清开心果 / 冰沙风。</p></div>
+<div class="trend"><span class="hot">🍬 怀旧联名</span><h4>国民零食甜点化</h4><p>Kinder Bueno、Baci Perugina、Grisbì、Galatine 变成冷冻甜点——情绪价值来自"童年记忆"而非新奇。→ Baci 巧克力榛子、焦糖饼干。</p></div>
+<div class="trend"><span class="hot">🥃 成人线</span><h4>Digestivo 餐后酒</h4><p>Limoncello、Amaro 草本苦酒、Chinotto 苦柑橘苏打——低甜、有性格、成熟用户空白。→ 柠檬利口 / 草本苦 / 苦橙。</p></div>
+</div>
+<div class="note">💡 <b>配方方法论</b>：意大利消费者最高频满意度标准是<b>"甜但不腻"（dolce ma non stucchevole）</b>——克制甜度是高端溢价核心；"还原度"与"像不像原版"是评价甜点/咖啡的最高标准。跨界给雾化的真正价值是<b>风味组合清单</b>。</div>
+</section>
+
+<!-- S3 文化地图 -->
+<section id="s3">
+<h2>③ 意大利文化 & 消费者饮食偏好地图</h2>
+<p class="desc">意大利饮食的灵魂是<strong>强烈的区域认同</strong>与<strong>对原料风土的自豪</strong>。同一国境内口味差异极大——"全国一盘棋"是挑战，也是"区域限定款"机会。</p>
+<div class="region">
+<div class="r"><b>皮埃蒙特（北）</b><span>榛子 Tonda Gentile、吉安杜佳、白松露、panna cotta → 榛子可可、奶油布丁</span></div>
+<div class="r"><b>利古里亚（西北）</b><span>罗勒青酱 pesto、松子、海鲜 → 草本咸鲜（小众线）</span></div>
+<div class="r"><b>艾米利亚（中）</b><span>帕玛森、火腿、摩德纳香醋 → 咸香复杂基底</span></div>
+<div class="r"><b>托斯卡纳（中）</b><span>橄榄油、cantucci 杏仁饼、Vin Santo → 烘焙杏仁、坚果酥</span></div>
+<div class="r"><b>那不勒斯（南）</b><span>披萨、sfogliatella 酥皮、espresso 发源地 → 咖啡、酥皮甜点、柑橘</span></div>
+<div class="r"><b>西西里</b><span>开心果 Bronte、血橙、ricotta、cannoli、granita、<b>仙人掌果 Fico d'India</b> → 开心果、柑橘、乳清、冰沙、本土小众果</span></div>
+<div class="r"><b>撒丁</b><span>pecorino 羊奶、杏仁、蜜糖、Mirto 桃金娘利口酒 → 杏仁、草本甜</span></div>
+</div>
+<div class="note">💡 <b>咖啡 & 餐后酒金矿</b>：espresso 国民饮料；caffè corretto（加 grappa/sambuca）、shakerato（冰摇浓缩）、macchiato。Limoncello / Amaro / Chinotto 等"成人化、低甜、有性格"风味，正好填补年轻果冰之外的<b>成熟用户</b>空白。<b>葡萄（葡萄酒文化）与本土小众果（仙人掌果/无花果/杏）是水果线差异化支点</b>。</div>
+</section>
+
+<!-- S4 论坛口碑 -->
+<section id="s4">
+<h2>④ 论坛 / 电商热门点击与评论</h2>
+<p class="desc">意大利主流渠道是实体烟草专卖店（tabacchi）+ 垂直电商（尼古丁烟油线上禁售，电商多走香精 shot / 中性基底）。以下为评论区反复出现的信号。</p>
+<table>
+<thead><tr><th>产品（Vaporoso Enjoy Svapo）</th><th>风味描述</th><th>用户评分</th></tr></thead>
+<tbody>
+<tr><td class="name">One Up</td><td>甜味烟草 + 香草 + Pueblo</td><td><span class="badge ok">100%</span></td></tr>
+<tr><td class="name">Croccantissimo Caramel</td><td>甜爆米花 + 焦糖</td><td><span class="badge warn">93%</span></td></tr>
+<tr><td class="name">Micidiale</td><td>巧克力饼干 + 椰子</td><td><span class="badge warn">77%</span></td></tr>
+<tr><td class="name">Ronin</td><td>金烟草 + 焦糖 + 香草</td><td><span class="badge ok">78%</span></td></tr>
+<tr><td class="name">Croccantissimo</td><td>爆米花 + 黄油</td><td><span class="badge ok">75%</span></td></tr>
+<tr><td class="name">Umilt</td><td>谷物 + 蜂蜜 + 香蕉 + 烤坚果</td><td><span class="badge ok">71%</span></td></tr>
+</tbody>
+</table>
+<div class="trends" style="margin-top:14px">
+<div class="trend"><span class="hot">主题词 1</span><h4>"all day" 可抽性</h4><p>"ottimo anche all day"——耐抽不腻是核心购买标准，直接对应耐抽性维度。</p></div>
+<div class="trend"><span class="hot">主题词 2</span><h4>原版还原度</h4><p>"sembra veramente di assaporare una liquirizia"（真的像在吃甘草）——验证度高的口味靠"像"取胜。</p></div>
+<div class="trend"><span class="hot">主题词 3</span><h4>混搭 & Made in Italy</h4><p>甘草常被用户"用来混合其他烟油"作连接味；本土制造被反复标注，是信任与溢价来源。</p></div>
+</div>
+<div class="note">💡 <b>口碑双读</b>：评论区确实存在甜润奶香烟草高分（One Up 甜烟草+香草 100%、Ronin 金烟草+焦糖+香草 78%）；但同样有<b>干爽本真派强口碑</b>——La Tabaccheria 的 Virginia Extra Dry（"il più delicato"）、London Extra Dry（38 评，"sa proprio di tabacco da pipa/sigaro"）。说明烟草偏好是<b>双极并存</b>，奶香只是其中一极，不可据断言"全市场偏奶香"。</div>
+</section>
+
+<!-- S5 深调·水果 -->
+<section id="s5">
+<h2>⑤ 深度调研 · 水果线（基于真实市场数据）</h2>
+<p class="desc">意大利水果线并非"全球果冰复制"——它呈现三大本土支点：<b>浆果 dominance</b>、<b>葡萄的葡萄酒文化</b>、<b>本土小众果（仙人掌果/无花果/杏）差异化</b>。下表为各子族群的市场验证证据。</p>
+<table>
+<thead><tr><th>水果子族群</th><th>意大利市场证据（验证）</th><th>信号</th><th>故事线锚点</th></tr></thead>
+<tbody>
+<tr><td class="name">红莓 / 浆果 Bacca</td><td class="sku">VaporArt Fruttati：FRUTTO DI CESARE（红果+香蕉+苹果）、ALCHIMIA（野莓+甘草+薄荷）；Svapoebasta Fruit Bomb（more/lamponi/ribes/fragoline+ibisco）；FYCOS Bacca Pesca / Mirtillo / Drago Nero（深色浆果）</td><td><span class="badge ok">强·第一大族群</span></td><td>FRU-BACCA</td></tr>
+<tr><td class="name">葡萄 Uva</td><td class="sku">FYCOS Ghiaccio all'Uva；Svapoebasta Purple Cube（Uva Ghiaccio）；Red Astaire（uva nera+红果+茴香+桉+薄荷）；Goldwave SUMMER VIBES（uva+albicocca+fico）</td><td><span class="badge ok">强·葡萄酒文化</span></td><td>FRU-UVA</td></tr>
+<tr><td class="name">西瓜 Anguria</td><td class="sku">VaporArt Angurioso（watermelon ice，89 评）；FYCOS Ghiaccio all'Anguria；Svapoebasta Watermelon Energy / Pink Lemonade</td><td><span class="badge ok">强·夏季走量</span></td><td>（通用）</td></tr>
+<tr><td class="name">热带 Tropical</td><td class="sku">Vampire Vape×Vapeitalia 2025：Pineapple Ice / Passionfruit Peach Lemon / Dragonfruit Raspberry Grape / Peach Pineapple Watermelon；VaporArt Shinobi（papaya+fico d'india+lime，90 评）</td><td><span class="badge warn">中·EU 通用</span></td><td>FRU-MANGO</td></tr>
+<tr><td class="name">柑橘 Agrumi</td><td class="sku">Pink Lemonade；Limone Lime；Fizzy Orange；Arancia Rossa（西西里血橙）</td><td><span class="badge warn">中·已含 LIM</span></td><td>FRU-ARAN</td></tr>
+<tr><td class="name">本土小众 Locali</td><td class="sku">Fico d'India（仙人掌果）T-Svapo + VaporArt Shinobi（90 评）；Fico（无花果）；Albicocca（杏）；SUMMER VIBES = uva+albicocca+fico</td><td><span class="badge no">强·差异化金矿</span></td><td>FRU-FICO</td></tr>
+<tr><td class="name">水果 + 奶油</td><td class="sku">VaporArt StraPanna（panna+fragola，51 评）；Coco Loco（coconut ice）</td><td><span class="badge warn">中·意式奶香杂交</span></td><td>FRU-STRAP</td></tr>
+<tr><td class="name">凉感 Ice</td><td class="sku">近全员 Ghiaccio / Ice（葡萄冰、芒果冰、草莓冰…）</td><td><span class="badge ok">通用</span></td><td>—</td></tr>
+</tbody>
+</table>
+<div class="banner">✅ <b>水果线结论</b>：意大利水果消费以<b>浆果为基底、葡萄为文化自豪、本土小众果为差异化</b>，叠加全民冰感。据此铺"Frutti d'Italia 地中海果园"故事线。</div>
+</section>
+
+<!-- S6 深调·烟草（修正） -->
+<section id="s6">
+<h2>⑥ 深度调研 · 烟草线（修正 · 非"偏奶香"）</h2>
+<div class="banner amber">⚠️ <b>修正结论</b>：意大利烟草线<b>并非"以奶香为主"</b>，而是<b>『双主轴 + 一条薄荷支线』</b>结构——<b>真实还原派（干爽本真）才是最大且最忠诚的基座</b>，奶香甜润派（Cremoso）是受欢迎的<b>入口支线</b>，薄荷烟草是政策驱动支线。</div>
+<table>
+<thead><tr><th>烟草极</th><th>代表风味</th><th>意大利市场证据（验证）</th><th>定位</th></tr></thead>
+<tbody>
+<tr><td class="name" rowspan="5">真实还原派<br>（基座·最大且最忠诚）</td><td class="sku">Virginia 干净干爽</td><td class="sku">FlavourArt + La Tabaccheria 长期产品；La Tabaccheria Virginia Extra Dry（有机 blond tobacco，straw+honey notes，用户"il Virginia è il più delicato"）；替烟首选</td><td><span class="badge ok">验证·基座</span></td></tr>
+<tr><td class="sku">Malby 干爽卷烟感</td><td class="sku">Vaporart 明确 "dry tobacco profile close to the cigarette experience"，freebase+nic salt 双形态；用户"gusto secco ottimo per chi vuole sostituire le sigarette"</td><td><span class="badge ok">验证·基座</span></td></tr>
+<tr><td class="sku">Latakia 深色烟熏</td><td class="sku">La Tabaccheria Extra Dry / London Extra Dry（English Mixture 高 Latakia，38 评，"sa proprio di tabacco da pipa/sigaro"）；Blendfeel Latakia SOLO</td><td><span class="badge ok">验证·资深本真</span></td></tr>
+<tr><td class="sku">Kentucky 火烤醇厚</td><td class="sku">Hangsen "fire-cured, full-bodied"；La Tabaccheria White Kentucky / Antico（Italian+US Kentucky，no sugar no sweeteners）</td><td><span class="badge ok">验证·本真</span></td></tr>
+<tr><td class="sku">English Mixture / Cavendish / Perique / Burley</td><td class="sku">La Tabaccheria Classic Tobacco Extracts 纯提取（无糖无甜，"only the taste of tobacco"），NET 体系</td><td><span class="badge ok">验证·纯本味</span></td></tr>
+<tr><td class="name" rowspan="5">奶香甜润派<br>（入口支线·非全貌）</td><td class="sku">RY4 烟草+焦糖+香草</td><td class="sku">FlavourArt/Vaporart/Suprem-e/T-Svapo/King Liquid/Fashion Vape 全线；4.9/5；"aromi tabaccosi con note cremose"</td><td><span class="badge ok">国民级单品</span></td></tr>
+<tr><td class="sku">Tabacco Cream / Caramello</td><td class="sku">Reload GOLDEN TAB 线："TABACCO CREAM"（烟草+奶油）、"TABACCO CARAMELLO"（烟草+焦糖）</td><td><span class="badge ok">纯奶油/焦糖烟草</span></td></tr>
+<tr><td class="sku">Vanilla Custard + Tobacco</td><td class="sku">NEX-OS ITALICS："Virus"（香草炖蛋+烟草）、"THE HELLSTARD"（Vanilla Custard + Kentucky Tobacco）、"THE BLACK WIDOW"（Creamy Sweet Tobaccos）</td><td><span class="badge ok">奶油炖烟</span></td></tr>
+<tr><td class="sku">Tabacco + Biscotto + Vaniglia</td><td class="sku">VaporArt Ciga Nilla（烟草+饼干+香草，30 评）</td><td><span class="badge ok">饼干香草烟</span></td></tr>
+<tr><td class="sku">Italian tobacco = "creamy vanilla"</td><td class="sku">SOHO（美产）外部定义："sweet, nutty, caramelized… roasted and creamy vanilla taste, light and smooth Italian tobacco"</td><td><span class="badge ok">跨文化印证</span></td></tr>
+<tr><td class="name" rowspan="2">薄荷烟草支线<br>（政策驱动）</td><td class="sku">Mentolo 薄荷烟草</td><td class="sku">EU 2020 禁薄荷卷烟 → 薄荷雾化承接替代；blu 数据意大利 tobacco+menthol 为畅销组合；T-Svapo Pronti 含 2 款薄荷（Ice/Naturale）+ Mojito 系</td><td><span class="badge warn">政策驱动支线</span></td></tr>
+<tr><td class="sku">IQOS TEREA Italy menthol/pearl</td><td class="sku">Amber/Silver/Yellow/Sienna 均非奶香，仅 Teak 标 creamy；多款含 menthol/pearl 佐证加热烟草本真为主</td><td><span class="badge warn">加热烟草佐证</span></td></tr>
+</tbody>
+</table>
+<div class="note">💡 <b>"真实还原派才是基座"的硬证据</b>：① La Tabaccheria 整品牌建立在 Extra Dry 有机 NET 上，干爽款占其大半；② Hangsen 行业文把 Virginia/Malby/Booms/Latakia/Kentucky 列为意畅销核心，RY4 仅其一；③ T-Svapo Pronti 三款经典烟草 = Cuba Blend / RY4 / Latakia Reserve，奶香仅占 1/3；④ IQOS TEREA Italy 经典款 Amber/Silver/Yellow/Sienna 均非奶香，仅 Teak 标 creamy；⑤ 跨市场（UK 2026）tobacco ~10% 销量高忠诚，"Classic tobacco、Virginia tobacco and RY4" 三者并列。</div>
+</section>
+
+<!-- S7 深调·咖啡甜品 -->
+<section id="s7">
+<h2>⑦ 深度调研 · 咖啡甜品线（本轮补强）</h2>
+<p class="desc">咖啡与甜点是意大利的"国家名片"，但此前未被凝练成独立故事线。证据显示这是一条高文化正当性、低合规风险的成熟品类。</p>
+<table>
+<thead><tr><th>咖啡甜品子族群</th><th>市场/文化证据（验证）</th><th>信号</th><th>故事线锚点</th></tr></thead>
+<tbody>
+<tr><td class="name">Espresso 意式浓缩</td><td class="sku">意大利国民饮料，日均数杯；FlavourArt / VaporArt 咖啡系主打；espresso 是 Vaporoso 高分常客</td><td><span class="badge ok">强·国民仪式</span></td><td>V2 ESP</td></tr>
+<tr><td class="name">Tiramisù 提拉米苏</td><td class="sku">全球第一意式甜点（Treviso 起源，espresso+马斯卡彭+可可）；电商咖啡甜品类高分</td><td><span class="badge ok">强·文化符号</span></td><td>V4 TIR</td></tr>
+<tr><td class="name">Salted Caramel 咸焦糖</td><td class="sku">Vaporoso Croccantissimo Caramel 93%、Ronin 金烟草+焦糖+香草 78%；电商甜品高分</td><td><span class="badge ok">强·电商验证</span></td><td>V6 SCA</td></tr>
+<tr><td class="name">Stracciatella 巧克力碎</td><td class="sku">意国民 gelato 经典味（巧克力碎+奶基底）；Ovaia Stracciatella 等验证需求</td><td><span class="badge warn">中·经典延展</span></td><td>N3 STR2</td></tr>
+<tr><td class="name">Cannoli 乳清开心果</td><td class="sku">西西里灵魂甜点（酥壳+羊奶 ricotta+开心果）；Secret's Lab ITZAÀ「Cannoli+Pistachio+Cream」法市 5/5；Viper Cannoli Pistachio 长填畅销</td><td><span class="badge ok">强·跨市场验证</span></td><td>N4 CAN</td></tr>
+<tr><td class="name">Caffè+坚果 gourmand</td><td class="sku">法市 La Chose「Caramel-Noisette-Café-Noix de pécan-Vanille」销冠——咖啡+焦糖+坚果的 gourmand 组合已被欧洲验证</td><td><span class="badge warn">中·跨市场印证</span></td><td>桥接 GIA</td></tr>
+</tbody>
+</table>
+<div class="banner">✅ <b>咖啡甜品线结论</b>：意式咖啡（Espresso/Tiramisù）有天然文化正当性且成人化、低甜风险小；咸焦糖/巧克力碎/卡诺里是从"甜品国民记忆"延伸的高还原品类。<b>这条线与坚果线（开心果卡诺里）、本真烟草线（咖啡烟草）天然桥接</b>，可做矩阵中枢。</div>
+</section>
+
+<!-- S8 深调·坚果 -->
+<section id="s8">
+<h2>⑧ 深度调研 · 坚果线（本轮补强）</h2>
+<p class="desc">坚果（开心果/榛子）是意大利"风土骄傲"型原料，且在 TPD3 限味预期下属需标过敏原但风味高度差异化的金矿。</p>
+<table>
+<thead><tr><th>坚果子族群</th><th>市场/文化证据（验证）</th><th>信号</th><th>故事线锚点</th></tr></thead>
+<tbody>
+<tr><td class="name">Pistacchio 开心果（Bronte）</td><td class="sku">西西里 Bronte DOP 开心果；2026 全行业开心果现象（Algida/Sammontana/Magnum）；Dubai Chocolate TikTok 爆红引全球短缺；ITZAÀ 开心果卡诺里 5/5</td><td><span class="badge ok">强·现象级</span></td><td>N1 PIS</td></tr>
+<tr><td class="name">Gianduia & Nocciola 榛子可可</td><td class="sku">皮埃蒙特 Tonda Gentile 榛子+可可国民组合；Vaporoso Escobar（gianduia）高分、Enjoy Svapo 榛子系；La Chose 榛子焦糖咖啡销冠</td><td><span class="badge ok">强·国民高分</span></td><td>N2 GIA</td></tr>
+<tr><td class="name">Praliné / 果仁糖</td><td class="sku">焦糖榛子 praliné 是法意甜点通用语汇；Ciga Nilla（烟草+饼干+香草）印证"坚果+甜"接受度</td><td><span class="badge warn">中·桥接甜品</span></td><td>桥接 SCA</td></tr>
+</tbody>
+</table>
+<div class="banner amber">⚠️ <b>坚果线合规提醒</b>：开心果/榛子属 EU 14 过敏原，包装须按 EU 1169/2011 <b>加粗标注</b>且产线防交叉污染；但高差异化 + 高溢价使其值得单列故事线。与"迪拜开心果 v3.1"直接同频，可复用调香卡。</div>
+</section>
+
+<!-- S9 深调·草本餐后酒 -->
+<section id="s9">
+<h2>⑨ 深度调研 · 草本餐后酒线（本轮补强）</h2>
+<p class="desc">草本/餐后酒是意大利最被低估的成熟用户空白——低甜、有性格、成人化，且天然适配 TPD3 限味预期。</p>
+<table>
+<thead><tr><th>草本/餐后酒子族群</th><th>市场/文化证据（验证）</th><th>信号</th><th>故事线锚点</th></tr></thead>
+<tbody>
+<tr><td class="name">Liquirizia 甘草</td><td class="sku">Svapoebasta Top10 常客、01 Vape 8 评；意国民口味，高复购可作口粮与连接味</td><td><span class="badge no">强·意国民</span></td><td>V3 LIQ</td></tr>
+<tr><td class="name">Limoncello 柠檬利口</td><td class="sku">Amalfi/Sorrento IGP 柠檬国饮级 digestif；低甜、餐后场景成熟用户空白；电商柠檬系高分</td><td><span class="badge ok">强·文化符号</span></td><td>N5 LIM</td></tr>
+<tr><td class="name">Amaro / Chinotto 草本苦</td><td class="sku">Amaro 草本苦酒、Chinotto 苦柑橘苏打均为意国民饮料；"成人化、低甜、有性格"填补年轻果冰外空白</td><td><span class="badge no">实验·前瞻</span></td><td>X1 AMA</td></tr>
+<tr><td class="name">Mediterranean Citrus 柑橘</td><td class="sku">Amalfi 柠檬、西西里血橙产地自豪；Arancia Rossa 高分；天然接 Limoncello 线</td><td><span class="badge ok">强·产地自豪</span></td><td>V5 CIT</td></tr>
+<tr><td class="name">Mirto 桃金娘（撒丁）</td><td class="sku">撒丁本土草本利口酒，地中海灌木香气；欧洲别国罕见，可作区域限定</td><td><span class="badge no">实验·区域限定</span></td><td>（延展）</td></tr>
+</tbody>
+</table>
+<div class="banner">✅ <b>草本餐后酒线结论</b>：Liquirizia（已验证国民）+ Limoncello（文化符号级 digestif）+ 地中海柑橘构成"成人化低甜"三件套；Amaro/Chinotto 为前瞻实验。这条线<b>最贴合 TPD3 限味预案的"非甜品意象、成人化"保底逻辑</b>。</div>
+</section>
+
+<!-- ============ 战略层 · 故事线 ============ -->
+<div class="phase strategy">▌ 战略层 · 故事线规划（基于上述调研，先定"以什么叙事做产品"）</div>
+
+<!-- S10 故事线总览 -->
+<section id="s10">
+<h2>⑩ 故事线总览（7 条线覆盖全矩阵）</h2>
+<p class="desc">从 ①–⑨ 调研中凝练出 7 条故事线，每条线 = 一个产品家族 + 一个叙事母题 + 一组可复用香基。矩阵热力图（⑱）、上市节奏（㉒）、调香手册（㉔）均以此为骨架展开。</p>
+<table class="ov-table">
+<thead><tr><th>故事线</th><th>叙事母题</th><th>成员 SKU（核心）</th><th>旗舰锚点</th><th>上市批次</th></tr></thead>
+<tbody>
+<tr><td class="name"><span class="line-pill lp-fruit">L1</span> Frutti d'Italia 地中海果园</td><td class="sku">浆果为基底 · 葡萄为文化 · 本土小众果差异化；"Made in Italy" 产地自豪</td><td>V1 STR · FRU-BACCA · FRU-UVA · FRU-FICO（+ 延展 FRU-MIRT/ESTATE/ARAN/MANGO/STRAP）</td><td><span class="badge ok">FRU-BACCA 走量 + FRU-FICO 差异</span></td><td>P0 + P1 + P2</td></tr>
+<tr><td class="name"><span class="line-pill lp-auth">L2</span> Tabacco Autentico 本真烟草</td><td class="sku">真实还原母体 · 一种本味一种变奏 · 替烟真实感 + 限味最稳</td><td>TOB-VIRG · TOB-MALB · TOB-LATA · TOB-KENT · TOB-ENG</td><td><span class="badge ok">TOB-VIRG 基座</span></td><td>P0 + P1</td></tr>
+<tr><td class="name"><span class="line-pill lp-crem">L3</span> Cremoso 甜润烟草</td><td class="sku">RY4 奶香入口支线 · 烟草+一种奶香载体 · 桥接坚果/咖啡/甜品</td><td>TOB-RY4 · TOB-CREMA · TOB-PRAL · TOB-CAFFE · TOB-BISC</td><td><span class="badge ok">TOB-RY4 国民单品</span></td><td>P0 + P2</td></tr>
+<tr><td class="name"><span class="line-pill lp-ment">L4</span> Mentolo 薄荷烟草</td><td class="sku">承接被禁薄荷卷烟 · 成人化政策驱动支线</td><td>TOB-MENT（+ 延展 TOB-MENT-FRU）</td><td><span class="badge warn">TOB-MENT 政策款</span></td><td>P2</td></tr>
+<tr><td class="name"><span class="line-pill lp-coffee">L5</span> Caffè & Dolci 咖啡甜品</td><td class="sku">国民咖啡+甜点记忆 · 高还原 · 成人化低甜 · 矩阵中枢</td><td>V2 ESP · V4 TIR · V6 SCA · N3 STR2 · N4 CAN</td><td><span class="badge ok">V2 ESP + V4 TIR</span></td><td>P0 + P1 + P2</td></tr>
+<tr><td class="name"><span class="line-pill lp-nut">L6</span> Gourmet Nuts 坚果工坊</td><td class="sku">风土骄傲 · 开心果现象 + 皮埃蒙特榛子 · 高溢价差异化</td><td>N1 PIS · N2 GIA</td><td><span class="badge warn">N1 PIS 旗舰爆款</span></td><td>P1</td></tr>
+<tr><td class="name"><span class="line-pill lp-herb">L7</span> Erbe & Liquori 草本餐后酒</td><td class="sku">成人化低甜 · 餐后场景 · 限味预案保底 · 成熟用户空白</td><td>V3 LIQ · N5 LIM · X1 AMA · V5 CIT</td><td><span class="badge ok">V3 LIQ + N5 LIM</span></td><td>P0 + P1 + 实验</td></tr>
+</tbody>
+</table>
+<div class="note">💡 <b>线间复用逻辑（摊薄成本）</b>：① 开心果基底 → PIS 及坚果线延展；② 咸焦糖基底 + WS-23 → 冰感变体；③ RY4 烟草基底 → L3 五款奶香变奏；④ 净烟草本味基底 → L2 五款本真 + L4 薄荷共用；⑤ 葡萄基底 → FRU-UVA 及本土组合；⑥ 咖啡基底 → ESP 及 TOB-CAFFE 桥接。一条主香精跨线派生，是矩阵盈利关键。</div>
+</section>
+
+<!-- S11 果园线 -->
+<section id="s11">
+<h2>⑪ 故事线 L1 · Frutti d'Italia 地中海果园</h2>
+<div class="storyline">
+<h3>🍇 叙事逻辑</h3>
+<p class="lead">意大利水果线有清晰的三大本土叙事支点，而非"全球果冰复制"：<br>
+<span class="pill">支点 1 · 红莓 dominance</span><span class="pill">支点 2 · 葡萄葡萄酒文化</span><span class="pill">支点 3 · 本土小众果差异化</span><br>
+围绕三点铺一条 <b>Frutti d'Italia</b> 故事线——每个支点派生 2–3 款 SKU，并以"EU 通用 tropicale"与"意式奶香水果"作补充。命名统一走意大利语，强化"Made in Italy"信任与溢价。<br>
+<span class="anchor">旗舰锚点：FRU-BACCA（浆果走量）+ FRU-FICO（别国没有的差异化）</span> · <b>上市：P0 STR / P1 BACCA+UVA+FICO / P2 延展</b></p>
+</div>
+<div class="note">💡 本土小众果（仙人掌果/无花果/血橙）是<b>欧洲别国没有的区隔点</b>，应作为意大利专属限定款重点讲"region"故事；FRU-BACCA 为 P1 三旗舰之首，承接全球草莓冰盘但用"意式浆果多果层"做差异化。</div>
+</section>
+
+<!-- S12 本真烟草 -->
+<section id="s12">
+<h2>⑫ 故事线 L2 · Tabacco Autentico 本真烟草</h2>
+<div class="storyline">
+<h3>🚬 叙事逻辑</h3>
+<p class="lead">以"真实还原"为母题，围绕<b>真实烟草的不同本味</b>铺线——Virginia（清润）、Malby（卷烟感）、Latakia（烟熏）、Kentucky（火烤）、English Mixture（英式拼配）。每个 SKU 都是"一种真实烟草本味"的变奏，主打<b>替烟真实感 + 高忠诚 + TPD3 限味最稳</b>。<br>
+<span class="pill">真实还原·清润</span><span class="pill">真实还原·卷烟感</span><span class="pill">真实还原·烟熏</span><span class="pill">真实还原·火烤</span><span class="pill">真实还原·英式拼配</span><br>
+命名走中性烟草语汇（Virginia / Malby / Latakia / Kentucky / London）。<b>这条线才是烟草矩阵的基座/旗舰，而非奶香线</b>。<br>
+<span class="anchor">旗舰锚点：TOB-VIRG（基座保底）</span> · <b>上市：P0 VIRG+MALB / P1 LATA+KENT+ENG</b></p>
+</div>
+<div class="note">💡 共用同一<b>净烟草本味基底</b>派生 5 款，成本摊薄显著。这条线是<b>TPD3 限味预案的最稳保底</b>——成人化、非甜、非"吸引未成年"意象，限味下反而最安全；五款均无需坚果/甜品过敏原标注。</div>
+</section>
+
+<!-- S13 甜润烟草 -->
+<section id="s13">
+<h2>⑬ 故事线 L3 · Cremoso 甜润烟草（入口支线）</h2>
+<div class="storyline">
+<h3>🍦 叙事逻辑</h3>
+<p class="lead">以 <b>RY4</b> 为文化锚点的<b>奶香入口支线</b>（受欢迎但非全貌）。每个 SKU 都是"烟草 + 一种奶香载体"的变奏，且自然桥接其他故事线：<br>
+<span class="pill">经典锚点 · 焦糖香草</span><span class="pill">极简 · 纯奶油</span><span class="pill">接坚果 · 榛果焦糖</span><span class="pill">接咖啡 · 咖啡烟草</span><span class="pill">接甜品 · 饼干香草</span><br>
+命名走中性烟草语汇（Oro / Crema / Praliné / Caffè / Biscotto）。<br>
+<span class="anchor">旗舰锚点：TOB-RY4（奶香国民单品）</span> · <b>上市：P0 RY4 / P2 CREMA+PRAL+CAFFE+BISC</b></p>
+</div>
+<div class="note">💡 一条甜润基底派生 5 款 SKU——成本摊薄显著，但属甜调味，TPD3 限味预案优先级低于本真派 L2。RY4 是其中最强的单品锚点，而非整个烟草矩阵的主线。</div>
+</section>
+
+<!-- S14 薄荷烟草 -->
+<section id="s14">
+<h2>⑭ 故事线 L4 · Mentolo 薄荷烟草（政策驱动支线）</h2>
+<div class="storyline">
+<h3>🧊 叙事逻辑</h3>
+<p class="lead">EU 2020 禁售薄荷卷烟后，<b>薄荷雾化成为香烟替代的承接需求</b>：blu 数据显示意大利 tobacco+menthol 为畅销组合；T-Svapo Pronti 含 2 款薄荷（Ice / Naturale）+ Mojito 系。这是一条被早期版本<b>完全遗漏</b>的支线，且同样非"奶香"。<br>
+<span class="pill">薄荷烟草 · 替代薄荷烟</span><span class="pill">薄荷+水果/草本 · 桥接果冰线</span><br>
+命名走中性烟草语汇（Mentolo / Ghiaccio），桥接全球果冰盘与 Limit 加 mint 变体。<br>
+<span class="anchor">旗舰锚点：TOB-MENT（政策驱动款）</span> · <b>上市：P2</b></p>
+</div>
+<div class="note">💡 TOB-MENT 与 TOB-VIRG 共用净烟草基底（加 WS-23 / 薄荷脑）；TOB-MENT-FRU 桥接水果线做年轻向延展。薄荷烟草因"成人化、非甜品意象"在 TPD3 限味下同样属较稳品类，但需关注欧盟是否将薄荷纳入禁令。</div>
+</section>
+
+<!-- S15 咖啡甜品 -->
+<section id="s15">
+<h2>⑮ 故事线 L5 · Caffè & Dolci 咖啡甜品</h2>
+<div class="storyline">
+<h3>☕ 叙事逻辑</h3>
+<p class="lead">咖啡与甜点是意大利的"国家名片"，天然具备<b>文化正当性 + 成人化 + 低甜风险小</b>三重优势，且是连接坚果线（开心果卡诺里）、本真烟草线（咖啡烟草）的<b>矩阵中枢</b>。<br>
+<span class="pill">国民仪式 · Espresso</span><span class="pill">文化符号 · Tiramisù</span><span class="pill">电商高分 · 咸焦糖</span><span class="pill">经典延展 · 巧克力碎</span><span class="pill">西西里灵魂 · 卡诺里</span><br>
+命名走意式甜点语汇（Espresso / Tiramisù / Salato / Stracciatella / Cannoli）。<br>
+<span class="anchor">旗舰锚点：V2 ESP（国民饮料）+ V4 TIR（文化符号）</span> · <b>上市：P0 ESP / P1 TIR / P2 SCA+STR2+CAN</b></p>
+</div>
+<div class="note">💡 意式咖啡（Espresso/Tiramisù）成人化、低甜，限味预案风险小；咸焦糖/巧克力碎/卡诺里是从"甜品国民记忆"延伸的高还原品类。La Chose「焦糖-榛子-咖啡」欧洲销冠印证"咖啡+坚果 gourmand"组合需求，本线与 L6 坚果线天然桥接。</div>
+</section>
+
+<!-- S16 坚果工坊 -->
+<section id="s16">
+<h2>⑯ 故事线 L6 · Gourmet Nuts 坚果工坊</h2>
+<div class="storyline">
+<h3>🌰 叙事逻辑</h3>
+<p class="lead">坚果是意大利"风土骄傲"型原料——开心果（Bronte DOP）与榛子（皮埃蒙特 Tonda Gentile）分别代表南/北的味觉图腾，且在 2025–2026 处于<b>全球开心果现象</b>风口。<br>
+<span class="pill">现象级 · 迪拜开心果</span><span class="pill">国民高分 · 榛子可可</span><br>
+命名走原料溯源语汇（Pistacchio di Bronte / Gianduia Piemontese）。与"迪拜开心果 v3.1"直接同频，可复用调香卡。<br>
+<span class="anchor">旗舰锚点：N1 PIS（迪拜开心果爆款）</span> · <b>上市：P1</b></p>
+</div>
+<div class="note">💡 高差异化 + 高溢价使其值得单列故事线；但开心果/榛子属 EU 14 过敏原，包装须加粗标注且产线防交叉污染。PIS 与 CAN（开心果卡诺里）共用"开心果+乳香"基底，与 L5 咖啡甜品线直接桥接。</div>
+</section>
+
+<!-- S17 草本餐后酒 -->
+<section id="s17">
+<h2>⑰ 故事线 L7 · Erbe & Liquori 草本餐后酒</h2>
+<div class="storyline">
+<h3>🥃 叙事逻辑</h3>
+<p class="lead">草本/餐后酒是意大利最被低估的成熟用户空白——低甜、有性格、成人化，且天然适配 TPD3 限味预期。<br>
+<span class="pill">意国民 · 甘草</span><span class="pill">文化符号 · 柠檬利口</span><span class="pill">前瞻实验 · 草本苦</span><span class="pill">产地自豪 · 地中海柑橘</span><br>
+命名走草本/利口酒语汇（Liquirizia / Limoncello / Amaro / Agrumi）。<br>
+<span class="anchor">旗舰锚点：V3 LIQ（已验证国民）+ N5 LIM（digestif 符号）</span> · <b>上市：P0 LIQ / P1 LIM+CIT / 实验 AMA</b></p>
+</div>
+<div class="note">💡 这条线<b>最贴合 TPD3 限味预案的"非甜品意象、成人化"保底逻辑</b>：Liquirizia 是已验证意国民口味（高复购可作口粮与连接味），Limoncello 是 Amalfi/Sorrento IGP 柠檬的"国饮级 digestif"，Amaro/Chinotto 为前瞻实验填补成熟用户空白。</div>
+</section>
+
+<!-- ============ 组合层 ============ -->
+<div class="phase portfolio">▌ 组合层 · SKU 矩阵热力图与上市节奏（故事线落地为组合）</div>
+
+<!-- S18 SKU 矩阵 -->
+<section id="s18">
+<h2>⑱ SKU 候选矩阵热力图（风味维度 0–5 · 含故事线归属）</h2>
+<p class="desc">22 款核心候选，按 7 条故事线分组。颜色越深=该维度越强。维度：甜度 / 凉感 / 醇厚度 / 还原度 / 留香 / 层次感 / 耐抽性。阶段列对应 ㉒ 上市节奏。</p>
+<table>
+<thead><tr><th>故事线</th><th>SKU</th><th>品名</th><th>甜度</th><th>凉感</th><th>醇厚</th><th>还原</th><th>留香</th><th>层次</th><th>耐抽</th><th>阶段</th></tr></thead>
+<tbody>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#a3541f">L1 Frutti d'Italia 地中海果园</td></tr>
+<tr><td class="sku">L1</td><td class="sku">V1 STR</td><td class="name">Strawberry Ice 草莓冰</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-2">2</td><td class="heat-3">3</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L1</td><td class="sku">FRU-BACCA</td><td class="name">Bacca Rossa 红莓冰</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-2">2</td><td class="heat-3">3</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge ok">P1</span></td></tr>
+<tr><td class="sku">L1</td><td class="sku">FRU-UVA</td><td class="name">Ghiaccio all'Uva 葡萄冰</td><td class="heat-3">3</td><td class="heat-4">4</td><td class="heat-2">2</td><td class="heat-3">3</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-4">4</td><td><span class="badge ok">P1</span></td></tr>
+<tr><td class="sku">L1</td><td class="sku">FRU-FICO</td><td class="name">Fico d'India 仙人掌果</td><td class="heat-3">3</td><td class="heat-1">1</td><td class="heat-2">2</td><td class="heat-4">4</td><td class="heat-3">3</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge ok">P1</span></td></tr>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#3a6d80">L2 Tabacco Autentico 本真烟草</td></tr>
+<tr><td class="sku">L2</td><td class="sku">TOB-VIRG</td><td class="name">Virginia Secco 干爽弗吉尼亚</td><td class="heat-1">1</td><td class="heat-0">0</td><td class="heat-3">3</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L2</td><td class="sku">TOB-MALB</td><td class="name">Malby 真实卷烟</td><td class="heat-1">1</td><td class="heat-0">0</td><td class="heat-3">3</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L2</td><td class="sku">TOB-LATA</td><td class="name">Latakia 烟熏</td><td class="heat-1">1</td><td class="heat-0">0</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-4">4</td><td><span class="badge warn">P1</span></td></tr>
+<tr><td class="sku">L2</td><td class="sku">TOB-KENT</td><td class="name">Kentucky 火烤本真</td><td class="heat-1">1</td><td class="heat-0">0</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P1</span></td></tr>
+<tr><td class="sku">L2</td><td class="sku">TOB-ENG</td><td class="name">London 英式拼配</td><td class="heat-1">1</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-4">4</td><td><span class="badge warn">P2</span></td></tr>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#6b4a2a">L3 Cremoso 甜润烟草</td></tr>
+<tr><td class="sku">L3</td><td class="sku">TOB-RY4</td><td class="name">Oro di RY4 甜润烟草</td><td class="heat-4">4</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-5">5</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L3</td><td class="sku">TOB-CREMA</td><td class="name">Tabacco Crema 奶油烟草</td><td class="heat-3">3</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge warn">P2</span></td></tr>
+<tr><td class="sku">L3</td><td class="sku">TOB-PRAL</td><td class="name">Tabacco Praliné 榛果焦糖烟草</td><td class="heat-4">4</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P2</span></td></tr>
+<tr><td class="sku">L3</td><td class="sku">TOB-CAFFE</td><td class="name">Tabacco Caffè 咖啡烟草</td><td class="heat-3">3</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P2</span></td></tr>
+<tr><td class="sku">L3</td><td class="sku">TOB-BISC</td><td class="name">Tabacco Biscotto 饼干香草烟草</td><td class="heat-3">3</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P2</span></td></tr>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#2c7a6a">L4 Mentolo 薄荷烟草</td></tr>
+<tr><td class="sku">L4</td><td class="sku">TOB-MENT</td><td class="name">Mentolo 薄荷烟草</td><td class="heat-1">1</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-4">4</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge warn">P2</span></td></tr>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#5a3a2a">L5 Caffè & Dolci 咖啡甜品</td></tr>
+<tr><td class="sku">L5</td><td class="sku">V2 ESP</td><td class="name">Espresso 意式浓缩</td><td class="heat-2">2</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L5</td><td class="sku">V4 TIR</td><td class="name">Tiramisù 提拉米苏</td><td class="heat-4">4</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-3">3</td><td><span class="badge warn">P1</span></td></tr>
+<tr><td class="sku">L5</td><td class="sku">V6 SCA</td><td class="name">Salted Caramel 咸焦糖</td><td class="heat-4">4</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L5</td><td class="sku">N3 STR2</td><td class="name">Stracciatella 草莓碎</td><td class="heat-3">3</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P2</span></td></tr>
+<tr><td class="sku">L5</td><td class="sku">N4 CAN</td><td class="name">Cannoli 乳清开心果</td><td class="heat-4">4</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-3">3</td><td><span class="badge warn">P2</span></td></tr>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#9a6a2a">L6 Gourmet Nuts 坚果工坊</td></tr>
+<tr><td class="sku">L6</td><td class="sku">N1 PIS</td><td class="name">Dubai Pistachio 迪拜开心果 ⭐</td><td class="heat-5">5</td><td class="heat-0">0</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-3">3</td><td><span class="badge warn">P1</span></td></tr>
+<tr><td class="sku">L6</td><td class="sku">N2 GIA</td><td class="name">Gianduia & Hazelnut 榛子可可</td><td class="heat-3">3</td><td class="heat-0">0</td><td class="heat-5">5</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-4">4</td><td><span class="badge warn">P1</span></td></tr>
+<tr style="background:#fbf3ec"><td colspan="11" style="text-align:left;font-weight:500;color:#4a7d3a">L7 Erbe & Liquori 草本餐后酒</td></tr>
+<tr><td class="sku">L7</td><td class="sku">V3 LIQ</td><td class="name">Liquirizia 甘草</td><td class="heat-3">3</td><td class="heat-0">0</td><td class="heat-4">4</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-2">2</td><td class="heat-5">5</td><td><span class="badge ok">P0</span></td></tr>
+<tr><td class="sku">L7</td><td class="sku">N5 LIM</td><td class="name">Limoncello 柠檬利口</td><td class="heat-3">3</td><td class="heat-1">1</td><td class="heat-3">3</td><td class="heat-5">5</td><td class="heat-4">4</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P1</span></td></tr>
+<tr><td class="sku">L7</td><td class="sku">V5 CIT</td><td class="name">Mediterranean Citrus 地中海柑橘</td><td class="heat-3">3</td><td class="heat-2">2</td><td class="heat-2">2</td><td class="heat-4">4</td><td class="heat-3">3</td><td class="heat-3">3</td><td class="heat-4">4</td><td><span class="badge warn">P1</span></td></tr>
+<tr><td class="sku">L7</td><td class="sku">X1 AMA</td><td class="name">Amaro / Chinotto 草本苦</td><td class="heat-1">1</td><td class="heat-0">0</td><td class="heat-3">3</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-4">4</td><td class="heat-4">4</td><td><span class="badge no">实验</span></td></tr>
+</tbody>
+</table>
+<div class="note">⚠️ <b>组合策略</b>：同一主香精跨 SKU 复用摊薄成本——<b>开心果基底</b> 衍生 PIS+CAN；<b>咸焦糖基底</b>+WS-23 即得冰感变体；<b>RY4 奶油烟草基底</b> 派生 L3 五款；<b>净烟草本味基底</b> 派生 L2 五款 + L4 薄荷共用；<b>葡萄基底</b> 派生 FRU-UVA 及本土组合；<b>咖啡基底</b> 派生 ESP 及 TOB-CAFFE。一条主香精跨线派生，是矩阵盈利关键。</div>
+</section>
+
+<!-- S19 雷达 -->
+<section id="s19">
+<h2>⑲ 风味画像雷达对比（7 款代表 SKU · 覆盖 7 条线）</h2>
+<p class="desc">每线取一款代表：STR 草莓冰(L1 全球锚) / PIS 迪拜开心果(L6 醇厚爆款) / ESP 浓缩(L5 成人低甜) / LIQ 甘草(L7 意国民) / TOB-RY4 甜润烟草(L3 奶香国民) / TOB-VIRG 干爽弗吉尼亚(L2 本真基座) / FRU-UVA 葡萄冰(L1 本土文化果)。可见差异化轮廓——注意 TOB-VIRG 与 TOB-RY4 在"甜度/醇厚"上的两极对比，正对应 L2/L3 双主轴。</p>
+<div class="chart-box"><canvas id="radarChart" role="img" aria-label="7款SKU风味画像雷达对比图">雷达图：7款SKU风味对比</canvas></div>
+</section>
+
+<!-- S20 合规 -->
+<section id="s20">
+<h2>⑳ 意大利合规闸门仪表盘（2026-09 时点）</h2>
+<p class="desc">绿色=通过，黄色=需动作，红色=受限。意大利<b>当前无风味禁令</b>（比荷/比/法宽松的窗口期），但 TPD3（2026 提案 / 2028+ 实施）可能收紧。</p>
+<table>
+<thead><tr><th>约束项</th><th>STR</th><th>ESP</th><th>LIQ</th><th>TIR</th><th>PIS</th><th>LIM</th><th>TOB-RY4</th><th>TOB-VIRG</th><th>FRU-FICO</th></tr></thead>
+<tbody>
+<tr><td class="name">尼古丁 ≤20mg/ml</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td></tr>
+<tr><td class="name">容量 ≤10ml / pod ≤2ml</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td></tr>
+<tr><td class="name">非一次性（EU 电池法规 2027.2）</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td></tr>
+<tr><td class="name">风味禁令（当前无）</td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td><td><span class="badge ok">通过</span></td></tr>
+<tr><td class="name">线上禁售尼古丁→仅 tabacchi 实体</td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td><td><span class="badge warn">渠道</span></td></tr>
+<tr><td class="name">包装禁食品图形</td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td><td><span class="badge warn">文字化</span></td></tr>
+<tr><td class="name">命名中性词（避 candy）</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge warn">控甜度</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td></tr>
+<tr><td class="name">坚果过敏原标注（EU 1169）</td><td><span class="badge no">无</span></td><td><span class="badge no">无</span></td><td><span class="badge no">无</span></td><td><span class="badge no">无</span></td><td><span class="badge warn">开心果</span></td><td><span class="badge no">无</span></td><td><span class="badge no">无</span></td><td><span class="badge no">无</span></td><td><span class="badge no">无</span></td></tr>
+<tr><td class="name">27+ 禁用香料核对</td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td></tr>
+<tr><td class="name">TPD 通报（EU-CEG）</td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td><td><span class="badge warn">待办</span></td></tr>
+<tr><td class="name">意大利液税 €0.175/ml 定价预留</td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td><td><span class="badge warn">预留</span></td></tr>
+<tr><td class="name">TPD3 2026 提案 / 2028+ 限味风险</td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge warn">预留中性SKU</span></td><td><span class="badge ok">本真最稳</span></td><td><span class="badge warn">预留中性SKU</span></td></tr>
+</tbody>
+</table>
+<div class="note">⚠️ <b>渠道预警</b>：含尼古丁烟油<strong>线上禁售</strong>，仅能走 tabacchi 实体渠道（电商只能卖香精 shot / 中性基底）；大容量需拆为 refill 包。EU 电池法规 2027.2 起禁不可换电池一次性 → 主推可充/可注油。<b>真实还原派烟草（L2 无甜非果）与草本餐后酒（L7 成人低甜非甜品意象）才是 TPD3 限味预案下最稳的保底品类</b>。</div>
+</section>
+
+<!-- S21 毛利 -->
+<section id="s21">
+<h2>㉑ 毛利计算器（意大利液税 €0.175/ml）</h2>
+<p class="desc">意大利当前液税约 €0.175/ml → 10ml = €1.75；2026 升至 17% 档。欧盟 2028 最低税预警：≤15mg €0.12/ml、>15mg €0.36/ml → 10ml = €1.20 / €3.60。门槛：毛利率 &lt; 40% 需重议。</p>
+<div class="calc">
+<div>
+<label>单瓶成本（€，含原料/灌装/合规分摊）</label>
+<input type="number" id="cost" value="2.20" step="0.1">
+<label style="margin-top:10px">建议零售价（€，含税）</label>
+<input type="number" id="retail" value="6.90" step="0.1">
+<label style="margin-top:10px">分销佣金率（%）</label>
+<input type="number" id="comm" value="25" step="1">
+</div>
+<div class="out" id="out"></div>
+</div>
+</section>
+
+<!-- S22 上市节奏 -->
+<section id="s22">
+<h2>㉒ 上市节奏路线图（按故事线分阶段）</h2>
+<p class="desc">P0 首批（全球锚+意大利国民保现金流，烟草以<b>本真派 L2 基座</b>为主）→ P1 经典+爆款建品牌 → P2 差异化补充 → 实验前瞻。每条故事线的推进节奏如下。</p>
+<div class="tl-track">
+<div class="tl-node p0"><h4>P0 首批（同推）</h4><p><b>L1</b> STR 草莓冰<br><b>L2</b> TOB-VIRG 干爽弗吉尼亚 + TOB-MALB 真实卷烟（本真基座保底）<br><b>L3</b> TOB-RY4 甜润烟草（奶香国民单品）<br><b>L5</b> ESP 浓缩<br><b>L7</b> LIQ 甘草<br>全球锚+意国民味型，快速铺货</p></div>
+<div class="tl-node p1"><h4>P1 品牌</h4><p><b>L1</b> FRU-BACCA 红莓冰 + FRU-UVA 葡萄冰 + FRU-FICO 仙人掌果<br><b>L2</b> TOB-LATA 烟熏 + TOB-KENT 火烤本真<br><b>L3</b> （RY4 已在 P0）<br><b>L5</b> TIR 提拉米苏<br><b>L6</b> PIS 迪拜开心果 + GIA 榛子可可<br><b>L7</b> LIM 柠檬利口 + CIT 地中海柑橘<br>经典+现象级爆款+双线双支点建品牌</p></div>
+<div class="tl-node p2"><h4>P2 差异化</h4><p><b>L1</b> 延展 FRU-MIRT/ESTATE/ARAN/MANGO/STRAP<br><b>L2</b> TOB-ENG 英式拼配<br><b>L3</b> TOB-CREMA + TOB-PRAL + TOB-CAFFE + TOB-BISC<br><b>L4</b> TOB-MENT 薄荷烟草<br><b>L5</b> SCA 咸焦糖 + STR2 巧克力碎 + CAN 卡诺里<br>故事线延展 + 本土差异</p></div>
+<div class="tl-node ex"><h4>实验前瞻</h4><p><b>L7</b> AMA 草本苦（Amaro/Chinotto）<br>成熟用户空白试水<br><b>L1/L4</b> 区域限定（Mirto / TOB-MENT-FRU）</p></div>
+</div>
+</section>
+
+<!-- S23 标签 mockup -->
+<section id="s23">
+<h2>㉓ 包装标签 mockup（10ml 瓶 · 7 条线代表）</h2>
+<p class="desc">素净暖调、禁食品图形、文字化命名。坚果线（PIS）按 EU 1169/2011 强制加粗标注；<b>本真烟草线（L2）为限味预案核心</b>（无甜非果，成人烟草语汇），奶香 RY4（L3）作国民单品并列；草本餐后酒（L7）标注成人向。</p>
+<div class="labels">
+<div class="bottle">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Espresso</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 意式浓缩咖啡</div>
+<div class="noalg">无坚果过敏原 · L5</div>
+</div>
+<div class="bottle" style="border-top-color:#6b4a2a">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Virginia Secco</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 干爽弗吉尼亚本味</div>
+<div class="noalg">限味预案核心 · L2 本真烟草</div>
+</div>
+<div class="bottle" style="border-top-color:#9a6a2a">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Dubai Pistachio</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 开心果巧克力脆</div>
+<div class="alg">⚠ Contiene frutta a guscio (pistacchio) · L6</div>
+</div>
+<div class="bottle" style="border-top-color:#4a7d3a">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Liquirizia</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 意式甘草</div>
+<div class="noalg">意国民口味 · L7</div>
+</div>
+<div class="bottle" style="border-top-color:#7a3a6a">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Ghiaccio all'Uva</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 冰葡萄</div>
+<div class="noalg">葡萄酒文化 · L1</div>
+</div>
+<div class="bottle" style="border-top-color:#9a6a3a">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Oro di RY4</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 烟草·焦糖·香草</div>
+<div class="noalg">奶香国民单品 · L3</div>
+</div>
+<div class="bottle" style="border-top-color:#3a6d80">
+<div class="brand">SAPORI D'ITALIA</div>
+<div class="skuname">Mentolo</div>
+<div class="spec">10ml · Nic Salt 10/20mg · 50/50 · 薄荷烟草</div>
+<div class="noalg">政策驱动支线 · L4</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 执行层 ============ -->
+<div class="phase exec">▌ 执行层 · 调香设计手册（最后落地：每款故事线产品的 Top/Mid/Base 配方）</div>
+
+<!-- S24 调香手册 -->
+<section id="s24">
+<h2>㉔ 调香设计手册（22 款核心 SKU · 按故事线分组）</h2>
+<p class="desc">设备前提：类 OXVA 开放式换弹 pod（12-25W / 0.6-0.8Ω / 50-50 油）。甜品主味 ≥2% 起调，走"2 主味 + 1 连接味"；巧克力/咖啡/坚果克制用量控糊芯。全系铁律：<b>甜而不腻</b>（dolce ma non stucchevole）。按 7 条故事线分组，便于排产与香基复用。</p>
+
+<!-- L1 果园 -->
+<h3 style="font-size:13px;color:#a3541f;margin:14px 0 4px">🌿 L1 Frutti d'Italia 地中海果园</h3>
+<div class="perfume-grid">
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">V1 STR</span><span class="p-name">草莓冰</span><span class="badge ok">验证·走量 P0</span></div>
+<p class="p-desc">全球锚点 · 草莓甜+强冰感 · 全市场通用走量</p>
+<div class="p-notes"><div><b>前调</b>草莓清甜果香先至</div><div><b>中调</b>红果多汁甜润铺展</div><div><b>尾调</b>WS-23 冰感收束，清爽不黏</div></div>
+<p class="p-key"><b>拆解</b>草莓（主）+ 红果辅助 + WS-23 凉感（<0.4%）</p>
+<p class="p-tip"><b>要点</b>全球通用走量锚；酸甜平衡防腻；冰感保耐抽；作为 L1 入门款与 FRU-BACCA 形成"通用+意式浆果"双保险。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">FRU-BACCA</span><span class="p-name">红莓冰</span><span class="badge ok">验证·走量 P1</span></div>
+<p class="p-desc">意大利第一大水果族群 · 红莓多果层+冰感 · L1 旗舰走量</p>
+<div class="p-notes"><div><b>前调</b>黑莓+红加仑酸亮炸开</div><div><b>中调</b>树莓+覆盆子甜润铺展</div><div><b>尾调</b>WS-23 冰感收束，清爽不黏</div></div>
+<p class="p-key"><b>拆解</b>黑莓+树莓+红加仑+覆盆子（4 莓复合）· WS-23 凉感（<0.4%）</p>
+<p class="p-tip"><b>要点</b>浆果是意第一大水果族群（VaporArt Fruttati / Fruit Bomb 验证）；酸甜平衡防腻；冰感保耐抽；建议作为 L1 水果线首推。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">FRU-UVA</span><span class="p-name">葡萄冰</span><span class="badge ok">验证·文化 P1</span></div>
+<p class="p-desc">葡萄酒文化自豪 · 紫葡萄清甜+冰 · L1 文化果旗舰</p>
+<div class="p-notes"><div><b>前调</b>紫葡萄清甜果香+冰感同步</div><div><b>中调</b>葡萄汁多汁甜润</div><div><b>尾调</b>轻冰收束，不腻可 all day</div></div>
+<p class="p-key"><b>拆解</b>紫葡萄（主）+ 微酸（柠檬烯<0.2%）· WS-23 凉感（<0.3%）</p>
+<p class="p-tip"><b>要点</b>FYCOS Ghiaccio all'Uva / Red Astaire 验证；葡萄酒文化是欧洲别国难复制的区隔点；可做"葡萄+杏+无花果"本土组合延展。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">FRU-FICO</span><span class="p-name">仙人掌果</span><span class="badge warn">创新·本土差异 P1</span></div>
+<p class="p-desc">西西里本土小众果 Fico d'India · 清甜低甜 · 别国没有的差异化</p>
+<div class="p-notes"><div><b>前调</b>仙人掌果清甜+微酸入口即醒</div><div><b>中调</b>果肉多汁甜润，似梨似瓜的异域感</div><div><b>尾调</b>清爽收束，不腻可 all day</div></div>
+<p class="p-key"><b>拆解</b>仙人掌果（清甜型，主香）· 微酸（柠檬烯<0.2%）· 极轻冰（WS-23 <0.15%，可选）</p>
+<p class="p-tip"><b>要点</b>西西里本土果，VaporArt Shinobi（papaya+fico d'india+lime，90 评）与 T-Svapo 验证需求；清甜低甜符合"dolce ma non stucchevole"；可做奶油变体（Fico+Panna）接水果+奶香线；差异化金矿。</p>
+</div>
+</div>
+
+<!-- L2 本真烟草 -->
+<h3 style="font-size:13px;color:#3a6d80;margin:14px 0 4px">🚬 L2 Tabacco Autentico 本真烟草</h3>
+<div class="perfume-grid">
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">TOB-VIRG</span><span class="p-name">干爽弗吉尼亚 ⭐</span><span class="badge ok">验证·本真基座 P0</span></div>
+<p class="p-desc">替烟真实感 · 低甜高还原 · 限味预案最稳保底</p>
+<div class="p-notes"><div><b>前调</b>干净烟草叶气入嘴（干爽，不甜）</div><div><b>中调</b>straw+honey 微甜托底（La Tabaccheria 有机 blond 路线）</div><div><b>尾调</b>烟草本味收尾，干净无奶，耐抽不腻</div></div>
+<p class="p-key"><b>拆解</b>净 Virginia 烟草提取（忌焦苦）· 极微蜂蜜甜（&lt;0.3%）· 无奶基底</p>
+<p class="p-tip"><b>要点</b>本真派是意大利烟草最大基座——服务替烟刚需与资深用户；甜度压到最低，靠"烟草本味+微甜"取胜；P0 首批基座款，限味下最稳保底。</p>
+</div>
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">TOB-MALB</span><span class="p-name">真实卷烟</span><span class="badge ok">验证·本真基座 P0</span></div>
+<p class="p-desc">贴近真烟体验 · 干爽卷烟感 · 替烟首选</p>
+<div class="p-notes"><div><b>前调</b>干爽烟草叶气，似点燃卷烟</div><div><b>中调</b>烟草本味铺展，无甜无奶</div><div><b>尾调</b>干净收尾，耐抽不腻</div></div>
+<p class="p-key"><b>拆解</b>净 Malby 型烟草提取（dry profile）· 极微甜（&lt;0.2%）· 无奶基底</p>
+<p class="p-tip"><b>要点</b>Vaporart Malby 验证"gusto secco ottimo per chi vuole sostituire le sigarette"；与 VIRG 共用净烟草基底，差异在"卷烟感 vs 清润"；P0 基座双保险。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">TOB-LATA</span><span class="p-name">烟熏</span><span class="badge ok">验证·资深本真 P1</span></div>
+<p class="p-desc">Latakia 深色烟熏 · 发酵层次 · 资深本真用户</p>
+<div class="p-notes"><div><b>前调</b>烟熏木质气入嘴，标志性强</div><div><b>中调</b>Virginia 托底，烟熏发酵层次充盈</div><div><b>尾调</b>悠长烟韵收尾，醇厚不涩</div></div>
+<p class="p-key"><b>拆解</b>Latakia 提取（主，烟熏感）· Virginia 辅 · English Mixture 路线</p>
+<p class="p-tip"><b>要点</b>La Tabaccheria London Extra Dry（38 评）验证"sa proprio di tabacco da pipa/sigaro"；醇厚度最高，资深用户专属；P1 本真延展。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">TOB-KENT</span><span class="p-name">火烤本真</span><span class="badge ok">验证·本真 P1</span></div>
+<p class="p-desc">Kentucky 火烤醇厚 · 无糖无甜 · 强击喉感</p>
+<div class="p-notes"><div><b>前调</b>火烤谷物焦香入嘴</div><div><b>中调</b>醇厚本味铺展，无甜</div><div><b>尾调</b>干净烟韵，耐抽</div></div>
+<p class="p-key"><b>拆解</b>Kentucky 火烤提取（fire-cured）· 无糖无甜 · 净烟草基底</p>
+<p class="p-tip"><b>要点</b>Hangsen / La Tabaccheria Antico 验证；火烤醇厚=强替烟真实感；P1 本真延展，与 VIRG/MALB 共用基底。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">TOB-ENG</span><span class="p-name">英式拼配</span><span class="badge warn">验证·本真 P2</span></div>
+<p class="p-desc">English Mixture 高 Latakia · 烟斗/雪茄意象 · 复杂层次</p>
+<div class="p-notes"><div><b>前调</b>烟熏+草本木质气</div><div><b>中调</b>多烟草拼配层次（Latakia 主导）</div><div><b>尾调</b>悠长复杂余韵</div></div>
+<p class="p-key"><b>拆解</b>English Mixture 拼配（Virginia+Latakia+Burley）· 净提取无甜</p>
+<p class="p-tip"><b>要点</b>La Tabaccheria 纯提取体系；复杂层次服务资深用户；P2 本真顶端款。</p>
+</div>
+</div>
+
+<!-- L3 甜润 + L4 薄荷 -->
+<h3 style="font-size:13px;color:#6b4a2a;margin:14px 0 4px">🍦 L3 Cremoso 甜润烟草 &nbsp;|&nbsp; 🧊 L4 Mentolo 薄荷烟草</h3>
+<div class="perfume-grid">
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">TOB-RY4</span><span class="p-name">甜润烟草</span><span class="badge ok">奶香·国民单品 P0</span></div>
+<p class="p-desc">RY4 意式烟草国民单品 · 烟草+焦糖+香草奶油尾 · L3 锚点</p>
+<div class="p-notes"><div><b>前调</b>烟草烘焙基底+焦糖甜香同步释放（饱满不干）</div><div><b>中调</b>香草奶油铺展，包裹烟草醇厚</div><div><b>尾调</b>焦糖余韵+奶香收尾，干净不涩</div></div>
+<p class="p-key"><b>拆解</b>烟草基底（FlavourArt RY4 型，净烟草香）· 焦糖（乙基麦芽酚+Furaneol）· 香草奶油（香草+奶基底）</p>
+<p class="p-tip"><b>要点</b>RY4 是意式烟草<b>奶香派</b>国民单品——caramel+vanilla 是灵魂；奶香尾靠"香草+奶基底"而非糖；丁二酮禁用于雾化须替代；P0 奶香国民单品，但属甜调味，限味预案优先级低于本真派。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">TOB-CREMA</span><span class="p-name">奶油烟草</span><span class="badge warn">奶香·支线 P2</span></div>
+<p class="p-desc">RY4 的极简奶香变奏 · 纯奶油裹烟草 · L3 极简款</p>
+<div class="p-notes"><div><b>前调</b>烟草清冽+奶香先至（鲜奶感）</div><div><b>中调</b>鲜奶油裹烟草醇厚，丝滑不甜腻</div><div><b>尾调</b>干净奶尾，微咸拖长留香</div></div>
+<p class="p-key"><b>拆解</b>烟草基底（同 RY4 型）· 鲜奶油（奶基底+δ-十二内酯微甜）· 海盐微咸（<0.1%）</p>
+<p class="p-tip"><b>要点</b>纯奶感区别于 RY4 的焦糖甜——奶香靠"奶基底+内酯"而非糖；可做冰感变体（WS-23 <0.3%）；甜度克制保耐抽；L3 极简款。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">TOB-PRAL</span><span class="p-name">榛果焦糖烟草</span><span class="badge warn">奶香·接坚果 P2</span></div>
+<p class="p-desc">烟草+焦糖榛子 · 桥接 L6 榛子可可</p>
+<div class="p-notes"><div><b>前调</b>烟草+焦糖榛子甜香</div><div><b>中调</b>榛子 praliné 裹烟草醇厚</div><div><b>尾调</b>焦糖坚果余韵</div></div>
+<p class="p-key"><b>拆解</b>RY4 烟草基底 · 焦糖榛子 praliné（烤榛子+焦糖）· 奶基底</p>
+<p class="p-tip"><b>要点</b>用 L6 GIA 同款榛子 praliné 香基，跨线复用；桥接坚果线提升连带；注意榛子过敏原标注。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">TOB-CAFFE</span><span class="p-name">咖啡烟草</span><span class="badge warn">奶香·接咖啡 P2</span></div>
+<p class="p-desc">烟草+espresso · 桥接 L5 浓缩</p>
+<div class="p-notes"><div><b>前调</b>烟草+咖啡烘焙香气</div><div><b>中调</b>espresso 微苦+奶香裹烟草</div><div><b>尾调</b>咖啡余韵收尾</div></div>
+<p class="p-key"><b>拆解</b>RY4 烟草基底 · ESP 同款中烘焙咖啡香基 · 奶基底</p>
+<p class="p-tip"><b>要点</b>复用 L5 ESP 咖啡香基，跨线摊薄；"咖啡苦"压甜，成人化；限味预案中属甜调味但咖啡意象较稳。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">TOB-BISC</span><span class="p-name">饼干香草烟草</span><span class="badge warn">奶香·接甜品 P2</span></div>
+<p class="p-desc">烟草+黄油饼干+香草 · 桥接 L5 咸焦糖</p>
+<div class="p-notes"><div><b>前调</b>烟草+黄油饼干香</div><div><b>中调</b>香草奶油裹烟草</div><div><b>尾调</b>饼干余韵+奶香</div></div>
+<p class="p-key"><b>拆解</b>RY4 烟草基底 · 黄油饼干（奶基底+烘烤吡嗪）· 香草</p>
+<p class="p-tip"><b>要点</b>VaporArt Ciga Nilla（烟草+饼干+香草，30 评）验证；复用 L5 SCA 焦糖/烘烤香基；甜品意象明显，限味预案优先级低于本真。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">TOB-MENT</span><span class="p-name">薄荷烟草</span><span class="badge warn">薄荷·政策 P2</span></div>
+<p class="p-desc">净烟草本味+强薄荷凉感 · 承接被禁薄荷卷烟</p>
+<div class="p-notes"><div><b>前调</b>清凉薄荷+烟草叶气</div><div><b>中调</b>烟草本味+凉感铺展</div><div><b>尾调</b>干净凉尾，击喉感强</div></div>
+<p class="p-key"><b>拆解</b>净烟草本味基底（同 L2）· 薄荷脑+WS-23 凉感（<0.5%）</p>
+<p class="p-tip"><b>要点</b>与 TOB-VIRG 共用净烟草基底，仅加薄荷；blu 数据意大利 tobacco+menthol 畅销；政策驱动承接款；关注欧盟是否将薄荷纳入禁令。</p>
+</div>
+</div>
+
+<!-- L5 咖啡甜品 -->
+<h3 style="font-size:13px;color:#5a3a2a;margin:14px 0 4px">☕ L5 Caffè & Dolci 咖啡甜品</h3>
+<div class="perfume-grid">
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">V2 ESP</span><span class="p-name">意式浓缩</span><span class="badge ok">验证·国民 P0</span></div>
+<p class="p-desc">国民饮料 · 低甜高还原 · 成人化口粮</p>
+<div class="p-notes"><div><b>前调</b>咖啡烘焙香气入嘴（中烘焙，带坚果气）</div><div><b>中调</b>奶香+微苦crema铺展（拿铁感）</div><div><b>尾调</b>咖啡微苦+干净余味，苦香收尾压甜</div></div>
+<p class="p-key"><b>拆解</b>中烘焙咖啡（忌焦苦，加微量烘烤吡嗪）· 奶基底 · 可可底（<0.5%）</p>
+<p class="p-tip"><b>要点</b>咖啡苦是压甜锚点；用量 ≤2.5% 防糊芯；可加微量 WS-3（<0.2%）做"冷萃"变体；P0 国民款；L5 与 L3 TOB-CAFFE 共用咖啡香基。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">V4 TIR</span><span class="p-name">提拉米苏</span><span class="badge ok">验证·经典 P1</span></div>
+<p class="p-desc">全球第一意甜 · espresso+马斯卡彭+可可 · 文化符号</p>
+<div class="p-notes"><div><b>前调</b>咖啡+可可香先至</div><div><b>中调</b>马斯卡彭奶香+手指饼甜润</div><div><b>尾调</b>可可微苦收尾，压甜不腻</div></div>
+<p class="p-key"><b>拆解</b>ESP 同款咖啡香基 · 马斯卡彭奶香（奶基底）· 可可粉（<0.5%）· 手指饼（烘烤麦香）</p>
+<p class="p-tip"><b>要点</b>提拉米苏是文化符号级还原；"咖啡苦+可可苦"双压甜，成人化风险小；P1 建品牌经典款。</p>
+</div>
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">V6 SCA</span><span class="p-name">咸焦糖</span><span class="badge ok">验证·电商高分 P0</span></div>
+<p class="p-desc">甜+咸+黄油乳香 · 海盐压甜腻、拖余味</p>
+<div class="p-notes"><div><b>前调</b>焦糖甜香炸开，海盐咸感同步激活（咸先甜后）</div><div><b>中调</b>黄油乳香+焦糖化层次充盈口腔</div><div><b>尾调</b>香草+焦糖醇厚余味，海盐拖长留香、回甘不腻</div></div>
+<p class="p-key"><b>拆解</b>焦糖层（Furaneol+乙基麦芽酚）· 黄油乳香（丁二酮替代物）· 海盐咸感 · 香草连接</p>
+<p class="p-tip"><b>要点</b>海盐是灵魂（无咸感=普通焦糖）；丁二酮禁用于雾化液须替代；焦糖总香精 ≤4% 控糊芯；P0 电商高分款，可+WS-23 出冰感变体。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">N3 STR2</span><span class="p-name">巧克力碎</span><span class="badge warn">经典延展 P2</span></div>
+<p class="p-desc">意式 gelato 经典 · 巧克力碎+奶基底 · 高还原</p>
+<div class="p-notes"><div><b>前调</b>巧克力碎可可香</div><div><b>中调</b>牛奶基底丝滑甜润</div><div><b>尾调</b>可可微苦收尾</div></div>
+<p class="p-key"><b>拆解</b>可可（<1%）· 牛奶基底 · 微量香草</p>
+<p class="p-tip"><b>要点</b>Stracciatella 是意国民 gelato 味；可可克制防糊芯+化学感；P2 甜品延展，与 TIR 共用可可香基。</p>
+</div>
+<div class="perfume p2">
+<div class="p-head"><span class="p-sku">N4 CAN</span><span class="p-name">卡诺里</span><span class="badge warn">创新·空白 P2</span></div>
+<p class="p-desc">西西里灵魂甜点 · 酥壳+羊奶 ricotta+开心果 · 与 L6 桥接</p>
+<div class="p-notes"><div><b>前调</b>酥皮黄油香+开心果</div><div><b>中调</b>ricotta 乳清香甜润</div><div><b>尾调</b>开心果余韵+奶香</div></div>
+<p class="p-key"><b>拆解</b>酥皮（烘烤麦香）· ricotta 乳清（奶基底+微酸）· PIS 同款开心果香基</p>
+<p class="p-tip"><b>要点</b>Secret's Lab ITZAÀ「Cannoli+Pistachio+Cream」法市 5/5 验证；复用 L6 PIS 开心果香基，跨线摊薄；开心果过敏原标注；P2 高差异空白款。</p>
+</div>
+</div>
+
+<!-- L6 坚果 -->
+<h3 style="font-size:13px;color:#9a6a2a;margin:14px 0 4px">🌰 L6 Gourmet Nuts 坚果工坊</h3>
+<div class="perfume-grid">
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">N1 PIS</span><span class="p-name">迪拜开心果 ⭐</span><span class="badge warn">创新·爆款 P1</span></div>
+<p class="p-desc">Dubai Chocolate TikTok 爆红跨界 · 开心果双热点 · L6 旗舰（与 v3.1 同频）</p>
+<div class="p-notes"><div><b>前调</b>浓郁开心果+微咸熟芝麻香（Tahini 秘密武器，瞬间区别于甜腻坚果味）</div><div><b>中调</b>黄油烘焙麦香+奶香融合（模拟"咀嚼脆面丝"）</div><div><b>尾调</b>牛奶巧克力可可香主导+开心果芝麻醇厚余味，甜而不腻</div></div>
+<p class="p-key"><b>拆解</b>开心果酱（主导）· 黄油烤 Kataifi 面丝（烘烤麦香）· 芝麻酱 Tahini（微苦土质中和甜腻）· 牛奶巧克力外壳（仅辅助底香）</p>
+<p class="p-tip"><b>要点</b>巧克力须克制（易廉价/化学味/糊芯）——以"开心果+黄油烘焙"为主角；"脆感"靠"黄油+烤麦片"复配唤醒联觉；甜度 5 用芝麻苦底+微咸压住保耐抽；过敏原标注；可出冰感变体。建议作为意大利矩阵<b>旗舰锚点</b>。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">N2 GIA</span><span class="p-name">榛子可可</span><span class="badge warn">创新·国民 P1</span></div>
+<p class="p-desc">皮埃蒙特骄傲 · 烤榛子+可可 · 电商高分组合</p>
+<div class="p-notes"><div><b>前调</b>烤榛子香+可可微苦同步释放（praliné 一体感）</div><div><b>中调</b>牛奶可可+奶油丝滑（"咬到榛子"联觉）</div><div><b>尾调</b>榛果醇厚余味、可可微苦回甘</div></div>
+<p class="p-key"><b>拆解</b>焦糖榛子 praliné（烤榛子+焦糖 1:1，主角）· 牛奶可可（≤2%）· crème 基底</p>
+<p class="p-tip"><b>要点</b>praliné 必须"焦糖裹榛子"一体（分开调=两个味道）；榛子用烤香型（2-乙酰基吡嗪）；过敏原标注（榛子）；可可克制防糊芯；与 TOB-PRAL 共用榛子香基。</p>
+</div>
+</div>
+
+<!-- L7 草本餐后酒 -->
+<h3 style="font-size:13px;color:#4a7d3a;margin:14px 0 4px">🥃 L7 Erbe & Liquori 草本餐后酒</h3>
+<div class="perfume-grid">
+<div class="perfume p0">
+<div class="p-head"><span class="p-sku">V3 LIQ</span><span class="p-name">甘草</span><span class="badge ok">验证·意国民 P0</span></div>
+<p class="p-desc">意国民口味 · 高还原高耐抽 · 可作口粮与连接味</p>
+<div class="p-notes"><div><b>前调</b>甘草清甜药香先声夺人（标志性强）</div><div><b>中调</b>蜂蜜甜+淡淡香草托底</div><div><b>尾调</b>草本余韵干净、回甘不腻</div></div>
+<p class="p-key"><b>拆解</b>甘草精（铵甘草提取物型，忌"中药感"）· 蜂蜜甜 · 微量香草连接</p>
+<p class="p-tip"><b>要点</b>标志性强但易"药感过重"——甜度靠蜂蜜平衡；常被用户混搭作连接味；P0 意大利率先铺货款；限味预案成人化低风险。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">N5 LIM</span><span class="p-name">柠檬利口</span><span class="badge warn">创新·成人 P1</span></div>
+<p class="p-desc">Limoncello 概念 · 低甜高酸 · 餐后场景成人线</p>
+<div class="p-notes"><div><b>前调</b>柠檬皮明亮酸香+极轻凉意入口即醒</div><div><b>中调</b>柠檬凝乳甜酸+淡淡酒香（利口感）</div><div><b>尾调</b>微酸余味+清爽收束，不黏腻</div></div>
+<p class="p-key"><b>拆解</b>柠檬凝乳（citral+柠檬皮复合，忌洗洁精感）· 微量烈酒香（<0.3%）· 淡奶油托底</p>
+<p class="p-tip"><b>要点</b>选"果皮+果肉"复合（纯 citral=廉价）；前酸后甜节奏感；成人向低甜，填补成熟用户空白；天然柠檬烯需加抗氧化剂；与 V5 CIT 共用柑橘香基。</p>
+</div>
+<div class="perfume p1">
+<div class="p-head"><span class="p-sku">V5 CIT</span><span class="p-name">地中海柑橘</span><span class="badge ok">验证·经典 P1</span></div>
+<p class="p-desc">Amalfi 柠檬 / 西西里血橙 · 产地自豪 · 低甜成人柑橘</p>
+<div class="p-notes"><div><b>前调</b>柑橘明亮酸香</div><div><b>中调</b>果肉甜润+微苦皮</div><div><b>尾调</b>清爽收束</div></div>
+<p class="p-key"><b>拆解</b>柠檬/血橙复合（果皮+果肉）· 微苦（橙皮苷感）· 极轻凉（可选）</p>
+<p class="p-tip"><b>要点</b>产地自豪是信任与溢价来源；低甜成人柑橘，与 LIM 同属 citrus 家族可共用香基；P1 经典款。</p>
+</div>
+<div class="perfume ex">
+<div class="p-head"><span class="p-sku">X1 AMA</span><span class="p-name">草本苦</span><span class="badge no">实验·前瞻 实验</span></div>
+<p class="p-desc">Amaro / Chinotto 概念 · 低甜有性格 · 成熟用户空白试水</p>
+<div class="p-notes"><div><b>前调</b>草本苦香+柑橘皮</div><div><b>中调</b>复杂草本层次（茴香/甘草/橙皮）</div><div><b>尾调</b>微苦回甘，成人化收束</div></div>
+<p class="p-key"><b>拆解</b>草本苦（gentian/橙皮/茴香复合）· Chinotto 苦柑橘 · 微甜托底（&lt;0.5%）</p>
+<p class="p-tip"><b>要点</b>Amaro/Chinotto 是意国民饮料但雾化罕见；"低甜有性格"填补年轻果冰外空白；实验前瞻，先小批量验证口碑再放量。</p>
+</div>
+</div>
+</section>
+
+<footer>本看板由 e-cig-flavor-strategy 工作流生成 · 数据来自意大利市场三轮深度调研（2026-09-16，v3.0 重构为「调研→故事线→矩阵+节奏→调香手册」四层，凝练 7 条故事线）· 量产前以 GC-MS/HPLC 实测 + TPD 通报 + 合规复核为准</footer>
+</div>
+
+<script>
+const ctx = document.getElementById('radarChart');
+new Chart(ctx, {
+  type:'radar',
+  data:{
+    labels:['甜度','凉感','醇厚度','还原度','留香','耐抽性'],
+    datasets:[
+      {label:'STR 草莓冰(L1)',data:[4,5,2,3,3,5],borderColor:'#a3541f',backgroundColor:'rgba(163,84,31,0.12)'},
+      {label:'PIS 迪拜开心果(L6)',data:[5,0,5,5,4,3],borderColor:'#4a7d3a',backgroundColor:'rgba(74,125,58,0.12)'},
+      {label:'ESP 意式浓缩(L5)',data:[2,0,4,5,5,4],borderColor:'#5a3a2a',backgroundColor:'rgba(90,58,42,0.12)'},
+      {label:'LIQ 甘草(L7)',data:[3,0,4,5,4,5],borderColor:'#d9a43a',backgroundColor:'rgba(217,164,58,0.12)'},
+      {label:'TOB-RY4 甜润烟草(L3)',data:[4,0,4,4,5,5],borderColor:'#6b4a2a',backgroundColor:'rgba(107,74,42,0.12)'},
+      {label:'TOB-VIRG 干爽弗吉尼亚(L2)',data:[1,0,3,5,3,5],borderColor:'#3a6d80',backgroundColor:'rgba(58,109,128,0.12)'},
+      {label:'FRU-UVA 葡萄冰(L1)',data:[3,4,2,3,3,4],borderColor:'#7a3a6a',backgroundColor:'rgba(122,58,106,0.12)'}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    scales:{r:{suggestedMin:0,suggestedMax:5,ticks:{stepSize:1,backdropColor:'transparent',font:{size:10}},
+      pointLabels:{font:{size:12}},grid:{color:'#e3e1d8'},angleLines:{color:'#e3e1d8'}}},
+    plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12}}}
+  }
+});
+
+function calc(){
+  const cost=parseFloat(document.getElementById('cost').value)||0;
+  const retail=parseFloat(document.getElementById('retail').value)||0;
+  const comm=parseFloat(document.getElementById('comm').value)||0;
+  const taxIT=1.75;          // 意大利 €0.175/ml × 10ml
+  const commAmt=retail*comm/100;
+  const netIT=retail-commAmt-taxIT;
+  const marginIT=retail>0?((netIT-cost)/retail*100):0;
+  const euHigh=retail-commAmt-3.60;   // 欧盟2028 >15mg 档 €3.60/10ml
+  const euHighMargin=retail>0?((euHigh-cost)/retail*100):0;
+  const flag=marginIT>=40?'✓ 达标':'✗ 低于40%需重议';
+  document.getElementById('out').innerHTML=`
+    <div><span>分销佣金（${comm}%）</span><span>€${commAmt.toFixed(2)}</span></div>
+    <div><span>意大利液税（€1.75/10ml）</span><span>€${taxIT.toFixed(2)}</span></div>
+    <div><span>意大利净收入</span><span>€${netIT.toFixed(2)}</span></div>
+    <div><span>意大利毛利率（当前）</span><span>${marginIT.toFixed(1)}% ${flag}</span></div>
+    <div><span>欧盟2028税后（20mg档 €3.60）</span><span>${euHighMargin.toFixed(1)}%</span></div>
+    <div><span>建议</span><span>${euHighMargin>=40?'双档可达标':'20mg 档需提价'}</span></div>
+  `;
+}
+document.getElementById('cost').addEventListener('input',calc);
+document.getElementById('retail').addEventListener('input',calc);
+document.getElementById('comm').addEventListener('input',calc);
+calc();
+</script>
+</body>
+</html>
