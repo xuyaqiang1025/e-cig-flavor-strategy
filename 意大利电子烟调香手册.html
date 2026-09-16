@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>意大利电子烟 · 调香设计手册（综合版 · 22 SKU · 7 故事线）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f5f0;color:#2c2c2a;line-height:1.75;font-size:14px}
+.wrap{max-width:920px;margin:0 auto;padding:28px 24px 60px}
+header{background:linear-gradient(120deg,#2f3a44,#4a5a52);border-radius:12px;padding:24px 28px;margin-bottom:16px;color:#fff}
+header h1{font-size:21px;font-weight:600;color:#fff}
+header p{font-size:13px;color:#cfd8d4;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav a{font-size:12px;color:#234a44;text-decoration:none;padding:5px 12px;border:0.5px solid #cdd8d4;border-radius:6px;background:#fff}
+nav a:hover{background:#eef4f1}
+nav a.f1{color:#1d6e54}
+.note{background:#fdf3e9;border-left:3px solid #c4703e;padding:12px 16px;font-size:12.5px;color:#6b4a2a;border-radius:0 8px 8px 0;margin:0 0 18px}
+.note b{color:#7a1f1f}
+.group{margin-bottom:22px}
+.group-h{display:flex;align-items:center;gap:10px;padding:10px 0 8px;border-bottom:1.5px solid #e3e1d8;margin-bottom:14px}
+.group-h .g-tag{font-size:11px;letter-spacing:1px;padding:3px 10px;border-radius:4px;color:#fff;font-weight:600}
+.g0 .g-tag{background:#a3541f}
+.g1 .g-tag{background:#3a6d80}
+.g2 .g-tag{background:#6b4a2a}
+.g3 .g-tag{background:#2c7a6a}
+.g4 .g-tag{background:#5a3a2a}
+.g5 .g-tag{background:#9a6a2a}
+.g6 .g-tag{background:#4a7d3a}
+.group-h h2{font-size:16px;font-weight:600;color:#2f3a44}
+.group-h .g-sub{font-size:12px;color:#888780}
+.sku{background:#fff;border:0.5px solid #e3e1d8;border-radius:12px;padding:22px 26px;margin-bottom:16px;border-top:4px solid #a3541f}
+.sku.g1{border-top-color:#3a6d80}
+.sku.g2{border-top-color:#6b4a2a}
+.sku.g3{border-top-color:#2c7a6a}
+.sku.g4{border-top-color:#5a3a2a}
+.sku.g5{border-top-color:#9a6a2a}
+.sku.g6{border-top-color:#4a7d3a}
+.sku-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sku-code{font-size:11px;color:#888780;letter-spacing:1px;background:#f2efe8;padding:2px 8px;border-radius:4px}
+.sku-head h3{font-size:18px;font-weight:600;color:#2c2c2a}
+.sku-en{font-size:12px;color:#a3541f;letter-spacing:0.5px}
+.tag{font-size:11px;padding:2px 10px;border-radius:4px;font-weight:500;margin-left:auto}
+.tag-ok{background:#eaf3de;color:#3b6d11}
+.tag-warn{background:#faeeda;color:#854f0b}
+.tag-no{background:#fcebeb;color:#a32d2d}
+.sku-pos{font-size:13px;color:#5f5e5a;margin:10px 0 16px;background:#faf7f1;border-radius:8px;padding:10px 14px}
+.six-dim{font-size:12px;color:#6b5d4f;margin:-8px 0 16px;background:#f5efe6;border-radius:8px;padding:8px 14px;border-left:3px solid #c4703e}
+.sku h4{font-size:13.5px;font-weight:600;color:#2f3a44;margin:18px 0 10px;padding-left:10px;border-left:3px solid #c4703e}
+table.decon{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}
+table.decon th,table.decon td{padding:7px 10px;border:0.5px solid #e3e1d8;text-align:left;vertical-align:top}
+table.decon th{background:#f1efe8;color:#5a564c;font-weight:600;white-space:nowrap}
+table.decon td{color:#3a3a37}
+table.decon td b{color:#7a341a}
+.layer{background:#faf7f1;border:0.5px solid #e3e1d8;border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.layer .l-head{font-size:12px;font-weight:600;color:#a3541f;margin-bottom:6px}
+.layer .l-sense{font-size:12.5px;color:#2c2c2a;margin-bottom:4px}
+.layer .l-sense b{color:#7a341a}
+.layer .l-fix{font-size:11.5px;color:#6b6a66;background:#fff;border-radius:6px;padding:6px 10px}
+.layer .l-fix b{color:#a3541f}
+ul.tips{margin:4px 0 0;padding-left:18px}
+ul.tips li{font-size:12.5px;color:#3a3a37;margin-bottom:8px}
+ul.tips li b{color:#7a341a}
+footer{font-size:11px;color:#888780;text-align:center;padding:10px 0 0;line-height:1.8}
+.backtop{display:block;text-align:right;font-size:11px;color:#a3541f;text-decoration:none;margin-top:4px}
+@media print{.sku{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>意大利电子烟口味 · 22 SKU 调香设计手册（综合版）</h1>
+<p>ITALIAN FLAVOR PROFILING MANUAL · 7 Storylines · 开放式换弹（类 OXVA）/ 10ml 尼古丁盐瓶装油 · 2026-09-16</p>
+<nav>
+<a href="#l1">L1 果园</a>
+<a href="#l2">L2 本真烟草</a>
+<a href="#l3">L3 甜润烟草</a>
+<a href="#l4">L4 薄荷烟草</a>
+<a href="#l5">L5 咖啡甜品</a>
+<a href="#l6">L6 坚果工坊</a>
+<a href="#l7">L7 草本餐后酒</a>
+<a href="#premise" class="f1">设备前提</a>
+</nav>
+</header>
+
+<div class="note" id="premise">
+<b>版本说明</b>：本手册为意大利电子烟口味矩阵（v3.0 四层漏斗）的<b>执行层综合版</b>——覆盖 7 条故事线、22 款 SKU（V1–V6 全球/国民锚点、N1–N5 / X1 意式特色、TOB 全系烟草）。配套报告：《意大利电子烟口味趋势调研.html》（v3.0）。<br>
+<b>设备前提（全 SKU 统一）</b>：类 OXVA 开放式换弹 pod（12–25W / 0.6–0.8Ω / 50-50 油）。低功率、中等解析力 → 主香精 <b>≥2% 起调</b>，复合层次走"2 主味 + 1 连接味"而非堆料；巧克力 / 咖啡 / 坚果类克制用量以控糊芯。<br>
+<b>风味六维评估（全 SKU 定标）</b>：每款按 1–5 分评估——<b>还原度</b>（像不像原版）、<b>凉感</b>（是否有凉味剂，0=无凉）、<b>留香</b>（余味持久度）、<b>层次感</b>（前中尾调切换）、<b>甜度</b>（甜而不腻，意系≤4 为主）、<b>耐抽性</b>（连续抽吸不腻，口粮款≥4）。甜感由酸 / 咸 / 苦 / 凉做平衡锚点。<br>
+<b>合规红线（全 SKU）</b>：命名中性词；包装禁食品图形；坚果类（开心果/榛子/杏仁）按 EU 1169/2011 强制加粗标注；<b>丁二酮（diacetyl）、乙偶姻（acetoin）、2,3-戊二酮（acetyl propionyl）三种二酮类均禁用雾化液</b>——黄油乳香走 γ/δ-癸内酯 + 丁酸酯 + 香兰素复配；含尼古丁烟油意大利<b>线上禁售</b>（仅 tabacchi 实体渠道），pod ≤2ml、瓶 ≤10ml、尼古丁 ≤20mg/ml。
+</div>
+
+<!-- ===== L1 果园 ===== -->
+<div class="group g0" id="l1">
+<div class="group-h"><span class="g-tag">L1 果园</span><h2>Frutti d'Italia 地中海果园</h2><span class="g-sub">浆果基底 · 葡萄文化 · 本土小众果差异化</span></div>
+<section class="sku g0" id="str">
+<div class="sku-head"><span class="sku-code">V1 · STR</span><h3>草莓冰</h3><span class="sku-en">Strawberry Ice</span><span class="tag tag-ok">验证 · 走量 P0</span></div>
+<p class="sku-pos">风味定位：全球通用走量锚点（Strawberry Ice 占欧洲一次性约 42%），作为 L1 入门款与 FRU-BACCA 形成"通用+意式浆果"双保险。意大利全民冰感基底下，草莓是认知度最高、退货率最低的安全牌——负责把新用户拉进门，再向上导到差异化的 Fico d'India 与小众果。</p>
+<p class="six-dim">六维定标：还原度 3 · 凉感 5 · 留香 3 · 层次感 2 · 甜度 4 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>草莓<br><span style="color:#888">Strawberry</span></td><td>绝对主角</td><td>清甜草莓果香，带一点"咬破果肉"的多汁感——国民水果味的第一认知，越天然越不像糖精水</td><td>天然感草莓香精 ≥2%，选带微酸果肉感的品种，忌单一 furaneol 廉价"草莓糖"</td></tr>
+<tr><td>红果辅助<br><span style="color:#888">Red Berry Blend</span></td><td>辅助层</td><td>树莓 / 红加仑的明亮酸，补足草莓单薄的层次，制造"莓园"而非"一颗糖"</td><td>复合红果香精 0.5-1%，只做辅音不抢主角</td></tr>
+<tr><td>WS-23</td><td>凉感引擎</td><td>喉咙深处持续冰感，无薄荷味——冰感是耐抽与"解腻"的关键</td><td>&lt;0.4%，从 0.25% 起调，做冰感收尾</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：草莓<b>清甜果香</b>先至，冰感在舌面轻触——"冰镇草莓第一口"，甜先入但冰立刻把甜托住，不齁。</p>
+<p class="l-fix">香精落点：草莓主香 ≥2% + 红果辅音。冰感须与前调同步（WS-23 不延时），否则变"草莓糖水+事后凉"。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：红果多汁甜润铺展——树莓的酸把草莓的甜从"扁平"拉成"圆润"，口腔里有果汁感而非香精感。</p>
+<p class="l-fix">香精落点：红果辅音 0.5-1% 在中调发力。酸甜比锚定：酸 2 / 甜 4——酸是防腻锚点。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：WS-23 冰感收束，清爽不黏——呼出后喉部凉意持续 2-3 秒，余味干净，"想再来一口"的冲动来自冰而非甜。</p>
+<p class="l-fix">香精落点：凉味剂收尾。甜度控制：甜 4 / 凉 5 对撞——靠冰保耐抽（耐抽 5 的锚点）。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>草莓香精选型是命门</b>：廉价草莓精 = furaneol 单打 = "草莓软糖"。必须带微酸果肉感的复合草莓，固定供应商锁样。</li>
+<li><b>冰感必须"先到"</b>：WS-23 与前调同场释放，延时即翻车成"糖水+事后凉"。</li>
+<li><b>耐抽靠冰不靠甜</b>：甜度一旦过 4.5，连续抽吸 10 口即腻；WS-23 是真正的耐抽引擎。</li>
+<li><b>P0 走量定位</b>：作 L1 入门款，向上导 FRU-BACCA / FRU-FICO；不抢差异化款的预算。</li>
+</ul>
+<a class="backtop" href="#l1">↑ 返回顶部</a>
+</section>
+<section class="sku g0" id="fru-bacca">
+<div class="sku-head"><span class="sku-code">FRU-BACCA</span><h3>红莓冰</h3><span class="sku-en">Bacca Rossa</span><span class="tag tag-ok">验证 · 走量 P1</span></div>
+<p class="sku-pos">风味定位：意大利第一大水果族群（VaporArt Fruttati、Fruit Bomb 的 more/lamponi/ribes/fragoline、FYCOS Bacca Pesca/Mirtillo 验证），L1 的意式浆果走量款。比单草莓更有"莓园复杂度"——黑莓的醇厚 + 树莓的明亮 + 红加仑的酸，配全民冰感，是"意式浆果"对"全球草莓冰"的本土建。建议作 L1 水果线首推。</p>
+<p class="six-dim">六维定标：还原度 3 · 凉感 5 · 留香 3 · 层次感 2 · 甜度 4 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>黑莓<br><span style="color:#888">Blackberry</span></td><td>醇厚基底</td><td>深色浆果的醇厚与微涩，比草莓"重"——提供莓园的底层厚度</td><td>黑莓主香 ≥1.5%，沉底不抢酸亮</td></tr>
+<tr><td>树莓 / 覆盆子<br><span style="color:#888">Raspberry</span></td><td>连接甜味</td><td>明亮红果甜润，把黑莓的涩柔化成"甜"</td><td>树莓复合 0.5-1%</td></tr>
+<tr><td>红加仑<br><span style="color:#888">Redcurrant</span></td><td>酸亮提味</td><td>尖锐果酸，瞬间唤醒味蕾，是"复合莓"区别于"草莓糖"的分界</td><td>红加仑酸香 &lt;0.5%，宁少勿多</td></tr>
+<tr><td>WS-23</td><td>凉感引擎</td><td>冰感收束</td><td>&lt;0.4%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：黑莓 + 红加仑<b>酸亮炸开</b>——第一口是"莓园里咬破一颗酸浆果"的清醒感，比草莓冰更"活"。</p>
+<p class="l-fix">香精落点：黑莓 ≥1.5% + 红加仑酸香 &lt;0.5%。酸亮感必须出现在前 0.5 秒，否则变甜水。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：树莓 + 覆盆子甜润铺展——黑莓的醇被树莓的亮柔化，三层莓在口腔叠成"莓园"而非"一颗果"。</p>
+<p class="l-fix">香精落点：树莓 0.5-1% 中调接管。酸甜比：酸 3 / 甜 4——复合莓靠酸撑层次。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：WS-23 冰感收束，黑莓微涩余韵——清爽收尾，不黏不腻，all-day 友好。</p>
+<p class="l-fix">香精落点：凉味剂收尾。甜度控制：甜 4 / 凉 5——冰感保耐抽（耐抽 5）。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>4 莓复合须层次分明</b>：黑莓沉底、树莓中调甜、红加仑前调酸——糊成一团甜 = 失败。打样时逐层验证释放顺序。</li>
+<li><b>红加仑是分水岭</b>：缺它 = 普通甜莓；过量 = 尖酸刺喉。&lt;0.5% 微调。</li>
+<li><b>浆果是意第一大水果族群</b>：VaporArt Fruttati / Fruit Bomb 销量验证，本土接受度无风险。</li>
+<li><b>与 V1 STR 共用冰感逻辑</b>：WS-23 体系一致，跨 L1 摊薄。</li>
+</ul>
+<a class="backtop" href="#l1">↑ 返回顶部</a>
+</section>
+<section class="sku g0" id="fru-uva">
+<div class="sku-head"><span class="sku-code">FRU-UVA</span><h3>葡萄冰</h3><span class="sku-en">Ghiaccio all'Uva</span><span class="tag tag-ok">验证 · 文化 P1</span></div>
+<p class="sku-pos">风味定位：葡萄酒文化自豪款——意大利是产酒国，葡萄味承载着"Made in Italy"的产地情绪，是欧洲别国难复制的区隔点。FYCOS Ghiaccio all'Uva、Purple Cube、Red Astaire（uva nera）验证需求。做"清甜葡萄汁 + 轻冰"，甜度压到 3 保持"葡萄本味"而非"葡萄软糖"，all-day 友好，负责把果味用户往"成人化低甜"方向引。</p>
+<p class="six-dim">六维定标：还原度 3 · 凉感 4 · 留香 3 · 层次感 2 · 甜度 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>紫葡萄<br><span style="color:#888">Purple Grape</span></td><td>绝对主角</td><td>清甜葡萄汁，带葡萄皮的轻微"麝香"与果肉多汁——国民对"葡萄"的第一联想是果汁而非糖</td><td>紫葡萄型香精 ≥2%，选"果汁感"而非"糖果感"</td></tr>
+<tr><td>柠檬烯</td><td>平衡锚点</td><td>微酸提亮，把甜从"扁平"拉到"鲜活"</td><td>&lt;0.2%，只给酸不抢果</td></tr>
+<tr><td>WS-23</td><td>凉感修饰</td><td>轻冰收束，比草莓冰柔和</td><td>&lt;0.3%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：紫葡萄<b>清甜果香 + 冰感同步</b>——"冰镇葡萄汁第一口"，甜被凉轻轻压住，不齁。</p>
+<p class="l-fix">香精落点：紫葡萄 ≥2% + 柠檬烯 &lt;0.2% + WS-23 &lt;0.3%。冰感比草莓冰低一档（凉 4），突出"果汁"而非"冰棒"。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：葡萄汁多汁甜润——皮的麝香在口腔化开，是"咬破一颗葡萄"的果汁感。</p>
+<p class="l-fix">香精落点：葡萄主香持续供香。甜度控制：甜 3——低甜是"葡萄本味"的锚点。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：轻冰收束，干净不腻——余味是"葡萄皮的淡香"，all-day 友好。</p>
+<p class="l-fix">香精落点：WS-23 收尾。耐抽逻辑：低甜 + 轻冰 = 耐抽 4。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>"果汁感" vs "糖果感"</b>：廉价葡萄精 = 葡萄软糖味。必须选紫葡萄"果汁型"，加微量柠檬烯提鲜。</li>
+<li><b>葡萄酒文化是区隔点</b>：包装可打"Uva Italiana / Made in Italy"，欧洲别国无此产地情绪。</li>
+<li><b>可做本土组合延展</b>：葡萄 + 杏 + 无花果（SUMMER VIBES 逻辑），夏季限定。</li>
+<li><b>与 FRU 族共享冰感逻辑</b>：WS-23 体系一致。</li>
+</ul>
+<a class="backtop" href="#l1">↑ 返回顶部</a>
+</section>
+<section class="sku g0" id="fru-fico">
+<div class="sku-head"><span class="sku-code">FRU-FICO</span><h3>仙人掌果</h3><span class="sku-en">Fico d'India</span><span class="tag tag-warn">创新 · 本土差异 P1</span></div>
+<p class="sku-pos">风味定位：西西里本土小众果差异款——Fico d'India（仙人掌果）是意大利南部的"风土签名"，VaporArt Shinobi（90 评高分）、T-Svapo 验证强需求。清甜似梨似瓜的异域果香 + 极低甜，恰好踩中"dolce ma non stucchevole"的意系铁律，是欧洲别国完全没有的差异化金矿。可做 Fico+Panna 奶油变体接"水果+奶香"线，但本体保持低甜不破坏本色。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 1 · 留香 3 · 层次感 3 · 甜度 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>仙人掌果<br><span style="color:#888">Prickly Pear</span></td><td>绝对主角</td><td>清甜异域果香，似梨似瓜带一点花香——西西里人对它的认知是"家乡果"，辨识度极高</td><td>清甜型仙人掌果香精 ≥2%，选"果肉清甜"型</td></tr>
+<tr><td>柠檬烯</td><td>平衡锚点</td><td>微酸入口即醒，把异域甜从"闷"拉到"活"</td><td>&lt;0.2%</td></tr>
+<tr><td>WS-23</td><td>可选修饰</td><td>极轻冰感（变体用）</td><td>&lt;0.15% 可选</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：仙人掌果<b>清甜 + 微酸入口即醒</b>——"咬开一颗冰镇仙人掌果"的异域清新，第一口就区别于所有浆果。</p>
+<p class="l-fix">香精落点：仙人掌果 ≥2% + 柠檬烯 &lt;0.2%。微酸在前 0.5 秒唤醒，是"活"的关键。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：果肉多汁甜润，异域感充盈——似梨似瓜的甜在口腔铺开，比浆果"薄"但比柑橘"厚"，独一份的质感。</p>
+<p class="l-fix">香精落点：仙人掌果主香持续。甜度控制：甜 3——低甜保"清"不保"浓"。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：清爽收束，不腻可 all day——余味是"仙人掌果皮的淡香"，干净无负担。</p>
+<p class="l-fix">香精落点：可选 WS-23 &lt;0.15% 做极轻冰变体。耐抽逻辑：低甜 + 清异 = 耐抽 4。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>仙人掌果香精稀缺</b>：市场少有专用精，需索样多家（FlavorArt / VaporArt 系）比对"果肉清甜"型，忌"糖水 cactus"廉价感。</li>
+<li><b>低甜是本色</b>：甜过 3.5 即破坏"dolce ma non stucchevole"的意系定位；Fico+Panna 奶油变体另立款，不污染本体。</li>
+<li><b>差异化金矿</b>：欧洲别国无此果认知，VaporArt Shinobi 90 评验证强复购。</li>
+<li><b>跨线复用</b>：Fico+Panna 奶油变体接"水果+奶香"线；本土小众果是别国无的区隔。</li>
+</ul>
+<a class="backtop" href="#l1">↑ 返回顶部</a>
+</section>
+</div>
+
+<!-- ===== L2 本真烟草 ===== -->
+<div class="group g1" id="l2">
+<div class="group-h"><span class="g-tag">L2 本真</span><h2>Tabacco Autentico 本真烟草</h2><span class="g-sub">真实还原母体 · 替烟真实感 · 限味最稳</span></div>
+<section class="sku g1" id="tob-virg">
+<div class="sku-head"><span class="sku-code">TOB-VIRG</span><h3>干爽弗吉尼亚</h3><span class="sku-en">Virginia Secco ⭐</span><span class="tag tag-ok">验证 · 本真基座 P0</span></div>
+<p class="sku-pos">风味定位：L2 本真烟草线基座款——意大利烟草最大基座是"真实还原派"（替烟刚需 + 资深用户），而非奶香。La Tabaccheria 的 Extra Dry Virginia、Hangsen 行业文均将 Virginia 列为意畅销核心。本款走"有机 blond 提取 + 极微蜜甜"的干爽路线，甜度压到 1、还原度 5，是限味预案下最稳的保底品类（非 RY4）。负责承接从真烟转移的用户，并作为全系净烟草基底的成本中枢。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 3 · 层次感 2 · 甜度 1 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>净 Virginia 提取<br><span style="color:#888">Blond Tobacco Extract</span></td><td>主角 / 本味</td><td>干净烟草叶气，带 Virginia 天然的草甜与微烤——"像打开一包烟"而非"焦苦"，是替烟真实感的核心</td><td>有机 blond 提取，NET 或高纯香基，忌焦苦；净烟草基底 ≥3% 起调</td></tr>
+<tr><td>极微蜜甜</td><td>连接味</td><td>一丝蜂蜜甜托底，柔化叶气的锐，不抢"干爽"</td><td>&lt;0.3%（蜂蜜香基而非糖）</td></tr>
+<tr><td>无奶基底</td><td>—</td><td>干爽不甜，本真路线</td><td>本真路线，不加任何奶/香精甜</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：干净烟草叶气入嘴——<b>干爽、不甜</b>，第一口就是"点燃一支卷烟前闻到的烟丝"，替烟真实感立现。</p>
+<p class="l-fix">香精落点：净 Virginia 提取 ≥3% 打头。蜜甜 &lt;0.3% 只做底不显甜。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：叶气 + 微蜜甜铺展——"straw + honey"的有机 blond 路线（La Tabaccheria 系），甜只在喉底托一下，主体仍是烟草本味。</p>
+<p class="l-fix">香精落点：Virginia 中调持续 + 蜜甜 0.1-0.3%。甜度控制：甜 1/5——靠本味非甜。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：烟草本味收尾，干净无奶——余味是"烟丝的干香"，无奶无糖的拖尾，耐抽不腻。</p>
+<p class="l-fix">香精落点：净烟草自然收尾。耐抽逻辑：干爽无甜 = 耐抽 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>本真派是意最大基座</b>：替烟刚需 + 资深用户，服务"想戒真烟但嫌甜"的人群，反证检索确认其远大于奶香派。</li>
+<li><b>净提取忌焦苦</b>：NET 或高纯香基选"blond 清润"型，深烘焦苦 = 劝退。</li>
+<li><b>甜度压到最低</b>：甜 1，靠"烟草本味 + 微蜜甜"取胜；奶香派（L3）不抢其预算。</li>
+<li><b>限味最稳保底</b>：无甜非果、成人化，TPD3 限味预案下优先级最高——P0 基座双保险（与 MALB）。</li>
+<li><b>跨线中枢</b>：净烟草基底 → L2 全系 + L4 MENT 共用，是矩阵本真派成本中枢。</li>
+</ul>
+<a class="backtop" href="#l2">↑ 返回顶部</a>
+</section>
+<section class="sku g1" id="tob-malb">
+<div class="sku-head"><span class="sku-code">TOB-MALB</span><h3>真实卷烟</h3><span class="sku-en">Malby</span><span class="tag tag-ok">验证 · 本真基座 P0</span></div>
+<p class="sku-pos">风味定位：L2 本真烟草线第二基座——Vaporart Malby 在意大利口碑为"gusto secco ottimo per chi vuole sostituire le sigarette"（干爽、适合替烟），是最贴近"真烟点燃瞬间"的体验。与 VIRG 共用净烟草基底，差异在"卷烟感 vs 清润"：MALB 更干、更"香烟"，VIRG 更 blond 清润。P0 基座双保险，承接最执着于真烟口感的用户。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 3 · 层次感 2 · 甜度 1 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>净 Malby 提取<br><span style="color:#888">Dry Tobacco Extract</span></td><td>主角 / 本味</td><td>干爽卷烟感，比 Virginia 更"瘦"更"干"——模拟点燃卷烟时鼻腔吸入的干烟丝气</td><td>dry profile 提取，净烟草基底 ≥3%</td></tr>
+<tr><td>极微甜</td><td>连接味</td><td>极微甜，几乎无感，只做锐度柔化</td><td>&lt;0.2%</td></tr>
+<tr><td>无奶基底</td><td>—</td><td>无甜无奶</td><td>本真路线</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：干爽烟草叶气，<b>似点燃卷烟</b>——第一口比 VIRG 更"瘦"更"干"，替烟还原拉满。</p>
+<p class="l-fix">香精落点：净 Malby 提取 ≥3% 打头，蜜甜 &lt;0.2%。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：烟草本味铺展，无甜无奶——"一支烟抽到中段"的纯烟草感，比 VIRG 更拒绝修饰。</p>
+<p class="l-fix">香精落点：Malby 中调持续。甜度控制：甜 1/5。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：干净收尾，耐抽不腻——余味是干烟丝，无奶糖拖尾。</p>
+<p class="l-fix">香精落点：净烟草自然收尾。耐抽逻辑：干爽无甜 = 耐抽 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>"干"是 MALB 的签名</b>：Vaporart 口碑确认"gusto secco"是替烟用户要的；任何奶/甜修饰都会毁掉它。</li>
+<li><b>与 VIRG 共用净基底</b>：差异只在"卷烟感 vs 清润"，打样时两款并排盲测定边界。</li>
+<li><b>P0 基座双保险</b>：限味预案下最稳保底品类之一。</li>
+<li><b>忌焦苦</b>：提取选 dry 清润型，深烘焦苦 = 劝退真烟用户。</li>
+</ul>
+<a class="backtop" href="#l2">↑ 返回顶部</a>
+</section>
+<section class="sku g1" id="tob-lata">
+<div class="sku-head"><span class="sku-code">TOB-LATA</span><h3>烟熏</h3><span class="sku-en">Latakia</span><span class="tag tag-ok">验证 · 资深本真 P1</span></div>
+<p class="sku-pos">风味定位：L2 本真烟草线资深延展——La Tabaccheria London Extra Dry（English Mixture 高 Latakia，38 评）口碑为"gusto secco… sa proprio di tabacco da pipa/sigaro"（干爽、真像烟斗/雪茄烟草）。Latakia 是烟熏木质气，标志性与醇厚度最高，服务资深烟草用户与烟斗客，是 L2 里"性格最强"的一档。P1 本真顶端，烟熏感忌过头发涩。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 5 · 甜度 1 · 层次感 4 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>Latakia 提取<br><span style="color:#888">Smoked Leaf</span></td><td>主角</td><td>烟熏木质气，带明火烘烤的"烟斗香"——标志性强，是 L2 里辨识度最高的一味</td><td>烟熏感主香，Latakia 主导拼配</td></tr>
+<tr><td>Virginia</td><td>辅</td><td>托底醇厚，把烟熏的"冲"柔化成"厚"</td><td>拼配辅香，与 VIRG 同源</td></tr>
+<tr><td>English Mixture</td><td>路线</td><td>Latakia + Virginia + 微 Burley 的复杂层次</td><td>英式拼配，净提取</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟熏木质气入嘴——<b>标志性强</b>，第一口像"打开一罐烟斗丝"，资深用户秒认。</p>
+<p class="l-fix">香精落点：Latakia 主香打头。烟熏感强度须可控，过头 = 焦涩。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：Virginia 托底，烟熏发酵层次充盈——"烟草在口腔里慢慢展开"，醇厚感是 L2 最高。</p>
+<p class="l-fix">香精落点：Virginia 辅香中调接管。醇厚逻辑：烟熏 + 烤香 = 层次 4。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：悠长烟韵收尾，醇厚不涩——余味是"烟斗抽完的尾韵"，留香 5 的锚点。</p>
+<p class="l-fix">香精落点：烟韵自然收尾。留香逻辑：烟熏木质 = 留香 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>烟熏感忌过头发涩</b>：La Tabaccheria 38 评验证"gusto secco"受欢迎，但涩 = 差评；烟熏强度逐档微调。</li>
+<li><b>醇厚度最高</b>：资深用户专属，不做大众口粮；与 VIRG/MALB 共用净基底。</li>
+<li><b>English Mixture 路线独立</b>：Latakia 主导拼配，层次控制靠 Virginia 托底。</li>
+<li><b>P1 本真顶端</b>：限味预案下稳保底，但受众窄，预算次于 P0 双基座。</li>
+</ul>
+<a class="backtop" href="#l2">↑ 返回顶部</a>
+</section>
+<section class="sku g1" id="tob-kent">
+<div class="sku-head"><span class="sku-code">TOB-KENT</span><h3>火烤本真</h3><span class="sku-en">Kentucky</span><span class="tag tag-ok">验证 · 本真 P1</span></div>
+<p class="sku-pos">风味定位：L2 本真烟草线火烤延展——Hangsen 行业文与 La Tabaccheria Antico 均验证"火烤醇厚 = 强替烟真实感"。Kentucky 是 fire-cured 火烤谷物焦香 + 强击喉，是 L2 里"最有劲"的一档，服务要"击喉感"的重度用户。无糖无甜，与 VIRG/MALB 共用净基底。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 5 · 甜度 1 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>Kentucky 火烤提取<br><span style="color:#888">Fire-cured</span></td><td>主角</td><td>火烤谷物焦香，带明火烘烤的"焦炭甜"与强击喉——最像美式重烟</td><td>fire-cured 提取，净基底</td></tr>
+<tr><td>无糖无甜</td><td>—</td><td>强击喉，无甜修饰</td><td>净基底路线</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：火烤谷物焦香入嘴——第一口"烟味最冲"，击喉感立现，重度用户要的就是这个。</p>
+<p class="l-fix">香精落点：Kentucky 提取打头。火烤强度须控，焦苦边 = 劝退。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：醇厚本味铺展，无甜——"重烟抽到中段"的浓，比 VIRG/MALB 厚一档。</p>
+<p class="l-fix">香精落点：Kentucky 中调持续。甜度控制：甜 1/5。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：干净烟韵，耐抽——余味是火烤谷物的干香，击喉余韵长。</p>
+<p class="l-fix">香精落点：烟韵自然收尾。留香逻辑：火烤 = 留香 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>火烤谷物焦香忌焦苦</b>：提取选 fire-cured 清润型，深焦 = 糊芯 + 劝退。</li>
+<li><b>强击喉定位</b>：重度替烟用户专属，不做大众；与 VIRG/MALB 共用净基底摊薄。</li>
+<li><b>P1 本真延展</b>：限味预案下稳保底，预算次于 P0 双基座。</li>
+</ul>
+<a class="backtop" href="#l2">↑ 返回顶部</a>
+</section>
+<section class="sku g1" id="tob-eng">
+<div class="sku-head"><span class="sku-code">TOB-ENG</span><h3>英式拼配</h3><span class="sku-en">English Mixture</span><span class="tag tag-warn">验证 · 本真 P2</span></div>
+<p class="sku-pos">风味定位：L2 本真烟草线顶端复杂款——La Tabaccheria 纯提取体系里 Virginia + Latakia + Burley 的英式拼配，服务最资深的烟斗客。层次感 4、无甜，是"烟草调香师炫技款"，不做大众口粮。P2 本真顶端，验证口碑后小批量。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 1 · 层次感 4 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>Virginia + Latakia + Burley</td><td>主角</td><td>复杂烟斗层次：Virginia 草甜 + Latakia 烟熏 + Burley 坚果土感</td><td>英式拼配，净提取</td></tr>
+<tr><td>净提取</td><td>—</td><td>无甜，纯烟草</td><td>纯提取路线</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟熏 + 草本木质气——第一口"烟斗丝的复杂"，资深用户才品得出门道。</p>
+<p class="l-fix">香精落点：Latakia 主香前调。层次从第一口即展开。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：多烟草拼配层次（Latakia 主导）——Virginia 甜、Burley 土在口腔叠合，比单一烟草"厚"一档。</p>
+<p class="l-fix">香精落点：三烟草中调交融。层次逻辑：拼配 = 层次 4。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：悠长复杂余韵——"烟斗抽完的尾韵"，留香 4。</p>
+<p class="l-fix">香精落点：烟韵自然收尾。无甜收束。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>三烟草层次控制</b>：Virginia 甜、Latakia 烟熏、Burley 土感比例逐档微调，糊成一团 = 失败。</li>
+<li><b>纯提取体系</b>：La Tabaccheria 路线，无糖无奶；资深用户专属。</li>
+<li><b>P2 本真顶端</b>：验证口碑后小批量，不占 P0/P1 预算。</li>
+</ul>
+<a class="backtop" href="#l2">↑ 返回顶部</a>
+</section>
+</div>
+
+<!-- ===== L3 + L4 ===== -->
+<div class="group g2" id="l3">
+<div class="group-h"><span class="g-tag">L3 甜润</span><h2>Cremoso 甜润烟草（入口支线）</h2><span class="g-sub">RY4 奶香 · 烟草+一种奶香载体 · 桥接坚果/咖啡/甜品</span></div>
+<section class="sku g2" id="tob-ry4">
+<div class="sku-head"><span class="sku-code">TOB-RY4</span><h3>甜润烟草</h3><span class="sku-en">Oro di RY4</span><span class="tag tag-ok">奶香 · 国民单品 P0</span></div>
+<p class="sku-pos">风味定位：L3 甜润烟草线旗舰——RY4（烟草 + 焦糖 + 香草）是意式烟草奶香派的国民级单品（FlavourArt 官方称"creamy vanilla finish… a true must-have"，用户评分 4.9/5，"aromi tabaccosi con note cremose""non secco"）。它流行但只是"入口支线"而非本真基座——负责把"怕烟草太冲"的果味/甜品用户引向烟草。caramel + vanilla 是灵魂，奶香尾靠"香草 + 奶基底"而非糖。属甜调味，限味预案优先级低于 L2 本真派。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 0 · 留香 5 · 甜度 4 · 层次感 3 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>RY4 烟草基底<br><span style="color:#888">RY4 Tobacco Base</span></td><td>主角 / 本味</td><td>烘焙烟草醇厚，带 RY4 特有的烤香——国民配方，净烟草香打底</td><td>FlavourArt RY4 型净烟草香 ≥3%</td></tr>
+<tr><td>焦糖<br><span style="color:#888">Caramel</span></td><td>连接味</td><td>甜润焦糖，Furaneol 焦甜 + 微苦焦香——"奶香派"的甜来自这里</td><td>乙基麦芽酚 + Furaneol，焦糖总香精 ≤4%</td></tr>
+<tr><td>香草奶油</td><td>尾香</td><td>奶香收尾，vanilla 的圆润裹住烟草醇厚</td><td>香草 + 奶基底（非糖），&lt;2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟草烘焙基底 + 焦糖甜香<b>同步释放</b>——饱满不干，第一口就是"RY4 该有的样子"，甜先到但烟草在底。</p>
+<p class="l-fix">香精落点：RY4 烟草 ≥3% + 焦糖（乙基麦芽酚 + Furaneol）。前调甜与烟草同场，忌延时。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：香草奶油铺展，包裹烟草醇厚——奶香把烟草的"冲"柔化成"润"，是"non secco"（不干）的来源。</p>
+<p class="l-fix">香精落点：香草 + 奶基底 &lt;2% 中调接管。甜度控制：甜 4——奶香托底不抢戏。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：焦糖余韵 + 奶香收尾，干净不涩——余味是"奶香烟草的余甜"，留香 5 的锚点。</p>
+<p class="l-fix">香精落点：焦糖尾韵 + 香草奶底收尾。留香逻辑：奶香 + 焦糖 = 留香 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>RY4 是国民单品但只是支线</b>：反证检索确认其流行≠意烟草全貌；本真派（L2）才是基座，RY4 负责引流。</li>
+<li><b>奶香尾靠"香草 + 奶基底"而非糖</b>：糖做奶香 = 廉价腻感；用奶基底 + 香兰素才"cremoso"。</li>
+<li><b>丁二酮禁用于雾化液</b>：黄油乳香须替代（乙基麦芽酚 + Furaneol / γ-癸内酯），原料合规验证。</li>
+<li><b>焦糖 ≤4% 防糊芯</b>：包装标建议阻值 ≥0.8Ω。</li>
+<li><b>限味预案优先级低于本真</b>：属甜调味，TPD3 若限味首当其冲；P0 但风险高于 L2。</li>
+</ul>
+<a class="backtop" href="#l3">↑ 返回顶部</a>
+</section>
+<section class="sku g2" id="tob-crema">
+<div class="sku-head"><span class="sku-code">TOB-CREMA</span><h3>奶油烟草</h3><span class="sku-en">Tabacco Crema</span><span class="tag tag-warn">奶香 · 支线 P2</span></div>
+<p class="sku-pos">风味定位：L3 甜润烟草线极简奶香变奏——纯奶感（区别于 RY4 的焦糖甜），靠"奶基底 + δ-十二内酯微甜 + 极微海盐"做出"鲜奶裹烟草"。甜度压到 3、可做 WS-23 冰感变体，是 L3 里最"淡"的一款，承接想尝奶香烟草但怕甜的用户。与 V6 SCA 咸焦糖共享"微咸拖香"逻辑。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 0 · 留香 5 · 甜度 3 · 层次感 2 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>RY4 烟草基底</td><td>主角</td><td>清冽烟草，比 RY4 少焦糖</td><td>同 RY4 型 ≥3%</td></tr>
+<tr><td>鲜奶油<br><span style="color:#888">Fresh Cream</span></td><td>主角</td><td>鲜奶丝滑，δ-十二内酯的微甜"鲜奶感"</td><td>奶基底 + δ-十二内酯微甜 &lt;2%</td></tr>
+<tr><td>海盐</td><td>平衡锚点</td><td>微咸拖香，把奶腻从"厚"拉到"活"</td><td>&lt;0.1%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟草清冽 + 奶香先至——<b>鲜奶感</b>，第一口比 RY4"淡"一档，奶不抢烟草。</p>
+<p class="l-fix">香精落点：RY4 基底 + 鲜奶油 &lt;2%。奶香在前 0.5 秒立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：鲜奶油裹烟草醇厚，丝滑不甜腻——"一杯加奶的烟草"，比 RY4 干净。</p>
+<p class="l-fix">香精落点：奶基底 + δ-十二内酯中调。甜度控制：甜 3——微咸拖香。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：干净奶尾，微咸拖长留香——余味是"鲜奶的余咸"，留香 5。</p>
+<p class="l-fix">香精落点：奶底 + 海盐 &lt;0.1% 收尾。耐抽逻辑：低甜 + 奶香 = 耐抽 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>纯奶感区别于 RY4 焦糖甜</b>：靠"奶基底 + 内酯"而非糖，甜过 3.5 即变"奶糖"。</li>
+<li><b>可做冰感变体</b>：WS-23 &lt;0.3%，夏季增量。</li>
+<li><b>微咸拖香与 V6 SCA 相通</b>：海盐 &lt;0.1% 逻辑复用。</li>
+<li><b>甜度克制保耐抽</b>：P2 支线，不占 P0 预算。</li>
+</ul>
+<a class="backtop" href="#l3">↑ 返回顶部</a>
+</section>
+<section class="sku g2" id="tob-pral">
+<div class="sku-head"><span class="sku-code">TOB-PRAL</span><h3>榛果焦糖烟草</h3><span class="sku-en">Tabacco Praliné</span><span class="tag tag-warn">奶香 · 接坚果 P2</span></div>
+<p class="sku-pos">风味定位：L3 甜润烟草线桥接 L6 榛子可可——"RY4 烟草 + 榛子 praliné（焦糖榛子）"，把奶香烟草往"坚果甜"引，提升 L3↔L6 连带。复用 L6 GIA 同款榛子 praliné 香基，跨线摊薄。榛子属 EU 14 类过敏原，强制加粗标注。P2 接坚果支线。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 0 · 留香 5 · 甜度 4 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>RY4 烟草基底</td><td>主角</td><td>烟草醇厚</td><td>同 RY4 ≥3%</td></tr>
+<tr><td>榛子 praliné<br><span style="color:#888">Hazelnut Praliné</span></td><td>连接味</td><td>焦糖榛子，烤香 + 焦糖一体（L6 GIA 同款）</td><td>烤榛子 + 焦糖 1:1，与 GIA 同源</td></tr>
+<tr><td>奶基底</td><td>尾香</td><td>丝滑</td><td>奶香 &lt;2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟草 + 焦糖榛子甜香——第一口"坚果味烟草"，比 RY4 多一层烤香。</p>
+<p class="l-fix">香精落点：RY4 + praliné 同场。榛子烤香在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：榛子 praliné 裹烟草醇厚——"焦糖榛子裹着烟草"，坚果甜在口腔铺开。</p>
+<p class="l-fix">香精落点：praliné 中调接管。甜度控制：甜 4。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：焦糖坚果余韵——余味是"烤榛子的干香"，留香 5。</p>
+<p class="l-fix">香精落点：praliné 尾韵收尾。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>复用 L6 GIA 同款榛子 praliné 香基</b>：跨线摊薄，检测报告共享。</li>
+<li><b>桥接坚果线提升连带</b>：与 N2 GIA 捆绑陈列。</li>
+<li><b>榛子过敏原强制加粗标注</b>：EU 1169/2011 + 产线防交叉。</li>
+<li><b>P2 接坚果支线</b>：不占 P0 预算。</li>
+</ul>
+<a class="backtop" href="#l3">↑ 返回顶部</a>
+</section>
+<section class="sku g2" id="tob-caffe">
+<div class="sku-head"><span class="sku-code">TOB-CAFFE</span><h3>咖啡烟草</h3><span class="sku-en">Tabacco Caffè</span><span class="tag tag-warn">奶香 · 接咖啡 P2</span></div>
+<p class="sku-pos">风味定位：L3 甜润烟草线桥接 L5 浓缩——"RY4 烟草 + 中烘焙 espresso"，咖啡苦压甜、成人化。复用 L5 ESP 咖啡香基，跨线摊薄。限味预案中属甜调味但咖啡意象较稳（咖啡非果非甜奶）。P2 接咖啡支线。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 0 · 留香 5 · 甜度 3 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>RY4 烟草基底</td><td>主角</td><td>烟草</td><td>同 RY4 ≥3%</td></tr>
+<tr><td>中烘焙咖啡<br><span style="color:#888">Espresso</span></td><td>连接味</td><td>espresso 微苦，压甜</td><td>L5 ESP 同款香基 ≤2.5%</td></tr>
+<tr><td>奶基底</td><td>尾香</td><td>奶香</td><td>奶香 &lt;2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟草 + 咖啡烘焙香气——第一口"咖啡烟草"，比 RY4 苦一档。</p>
+<p class="l-fix">香精落点：RY4 + 咖啡同场。咖啡微苦在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：espresso 微苦 + 奶香裹烟草——"拿铁咖啡烟草"，苦甜平衡。</p>
+<p class="l-fix">香精落点：咖啡中调 + 奶底。甜度控制：甜 3——咖啡苦压甜。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：咖啡余韵收尾——余味是"咖啡烟草的余苦"，成人化。</p>
+<p class="l-fix">香精落点：咖啡尾韵收尾。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>复用 L5 ESP 咖啡香基</b>：与 V2 ESP 共用，跨线摊薄。</li>
+<li><b>"咖啡苦"压甜，成人化</b>：比 RY4 更稳的甜调味。</li>
+<li><b>限味预案中咖啡意象较稳</b>：非果非甜奶，优先级高于纯 RY4。</li>
+<li><b>P2 接咖啡支线</b>。</li>
+</ul>
+<a class="backtop" href="#l3">↑ 返回顶部</a>
+</section>
+<section class="sku g2" id="tob-bisc">
+<div class="sku-head"><span class="sku-code">TOB-BISC</span><h3>饼干香草烟草</h3><span class="sku-en">Tabacco Biscotto</span><span class="tag tag-warn">奶香 · 接甜品 P2</span></div>
+<p class="sku-pos">风味定位：L3 甜润烟草线桥接 L5 咸焦糖——"RY4 烟草 + 黄油饼干 + 香草"，VaporArt Ciga Nilla（30 评）验证"烟草 + 饼干 + 香草"组合。复用 L5 SCA 焦糖/烘烤香基（烘烤吡嗪），把奶香烟草往"甜品"引。甜品意象明显，限味预案优先级低于本真。P2 接甜品支线。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 0 · 留香 5 · 甜度 3 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>RY4 烟草基底</td><td>主角</td><td>烟草</td><td>同 RY4 ≥3%</td></tr>
+<tr><td>黄油饼干<br><span style="color:#888">Butter Biscuit</span></td><td>连接味</td><td>黄油烘焙，2-乙酰基吡嗪的烤香</td><td>奶基底 + 烘烤吡嗪（与 SCA 同源）</td></tr>
+<tr><td>香草</td><td>尾香</td><td>香草甜</td><td>香草 &lt;0.5%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烟草 + 黄油饼干香——第一口"饼干味烟草"，比 RY4 多一层烤香。</p>
+<p class="l-fix">香精落点：RY4 + 黄油饼干同场。烘烤吡嗪在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：香草奶油裹烟草——"香草饼干烟草"，甜品感在口腔铺开。</p>
+<p class="l-fix">香精落点：香草中调 + 奶底。甜度控制：甜 3。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：饼干余韵 + 奶香——余味是"黄油饼干的余香"，留香 5。</p>
+<p class="l-fix">香精落点：饼干尾韵收尾。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>VaporArt Ciga Nilla（30 评）验证"烟草 + 饼干 + 香草"</b>：组合有口碑基础。</li>
+<li><b>复用 L5 SCA 焦糖/烘烤香基</b>：烘烤吡嗪与 V6 SCA 共用。</li>
+<li><b>甜品意象明显，限味预案优先级低于本真</b>：P2 接甜品支线。</li>
+</ul>
+<a class="backtop" href="#l3">↑ 返回顶部</a>
+</section>
+</div>
+
+<div class="group g3" id="l4">
+<div class="group-h"><span class="g-tag">L4 薄荷</span><h2>Mentolo 薄荷烟草（政策驱动支线）</h2><span class="g-sub">承接被禁薄荷卷烟 · 成人化政策驱动</span></div>
+<section class="sku g3" id="tob-ment">
+<div class="sku-head"><span class="sku-code">TOB-MENT</span><h3>薄荷烟草</h3><span class="sku-en">Mentolo</span><span class="tag tag-warn">薄荷 · 政策 P2</span></div>
+<p class="sku-pos">风味定位：L4 薄荷烟草线政策驱动款——EU 2020 禁售薄荷卷烟后，blu 数据显示意大利 tobacco + menthol 仍是畅销组合，本款承接被禁的"薄荷烟"需求。与 TOB-VIRG 共用净烟草基底，仅加薄荷（薄荷脑 + WS-23），是 L2 本真派的一个凉感变体。关注欧盟是否将薄荷纳入后续禁令——政策风险需持续盯。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 5 · 留香 3 · 甜度 1 · 层次感 2 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>净烟草本味基底</td><td>主角</td><td>烟草叶气（同 L2）</td><td>同 VIRG/MALB ≥3%</td></tr>
+<tr><td>薄荷脑<br><span style="color:#888">Menthol</span></td><td>修饰</td><td>强凉，鼻腔与喉部凉感</td><td>薄荷脑，占总凉感主部</td></tr>
+<tr><td>WS-23</td><td>修饰</td><td>凉感补强，无薄荷味</td><td>&lt;0.5%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：清凉薄荷 + 烟草叶气——第一口"薄荷烟"，承接被禁的薄荷卷烟记忆。</p>
+<p class="l-fix">香精落点：净烟草 + 薄荷脑同场。凉感在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：烟草本味 + 凉感铺展——"凉烟草抽到中段"，凉不盖烟草。</p>
+<p class="l-fix">香精落点：烟草中调 + WS-23 &lt;0.5%。凉感持续。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：干净凉尾，击喉感强——余味是"薄荷烟的余凉"，耐抽 5。</p>
+<p class="l-fix">香精落点：凉感收尾。耐抽逻辑：凉 + 干爽 = 耐抽 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>与 TOB-VIRG 共用净烟草基底，仅加薄荷</b>：成本最低的政策款，一键派生。</li>
+<li><b>blu 数据意大利 tobacco + menthol 畅销</b>：承接被禁薄荷卷烟需求有基本面。</li>
+<li><b>政策风险需盯</b>：EU 若将薄荷纳入后续禁令，本款首当其冲；上市前核合规闸门。</li>
+<li><b>P2 政策驱动</b>：不作为 P0/P1 主力，视政策窗口放量。</li>
+</ul>
+<a class="backtop" href="#l4">↑ 返回顶部</a>
+</section>
+</div>
+
+<!-- ===== L5 咖啡甜品 ===== -->
+<div class="group g4" id="l5">
+<div class="group-h"><span class="g-tag">L5 咖啡</span><h2>Caffè &amp; Dolci 咖啡甜品</h2><span class="g-sub">国民咖啡+甜点记忆 · 高还原 · 成人化低甜 · 矩阵中枢</span></div>
+<section class="sku g4" id="v2-esp">
+<div class="sku-head"><span class="sku-code">V2 · ESP</span><h3>意式浓缩</h3><span class="sku-en">Espresso</span><span class="tag tag-ok">验证 · 国民 P0</span></div>
+<p class="sku-pos">风味定位：L5 咖啡甜品线国民款——espresso 是意大利"国民饮料"，咖啡文化深入骨髓（IQOS TEREA Italy 经典款 Amber/Silver/Yellow/Sienna 均非奶香，印证咖啡本味的国民基础）。本款走"中烘焙 + 拿铁奶香 + 微苦可可"，咖啡苦是压甜锚点，成人化低甜（甜 2）。中烘焙咖啡香基是 L5 全系 + TOB-CAFFE 的成本中枢。P0 国民款。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 5 · 甜度 2 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>中烘焙咖啡<br><span style="color:#888">Medium Roast</span></td><td>主角</td><td>坚果烘焙香，2-甲基吡嗪等烘焙吡嗪 + 呋喃酮——均衡不焦苦，是 espresso 的"正"</td><td>中烘焙 ≤2.5%，忌焦苦糊芯</td></tr>
+<tr><td>奶基底</td><td>连接味</td><td>拿铁奶香，crema 的绵密</td><td>奶香 &lt;2%</td></tr>
+<tr><td>可可底</td><td>尾香</td><td>微苦，espresso crema 的苦韵</td><td>&lt;0.5%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：咖啡烘焙香气入嘴——<b>中烘焙，带坚果气</b>，第一口就是"吧台前一杯 espresso"的香。</p>
+<p class="l-fix">香精落点：中烘焙咖啡 ≤2.5% 打头。烘焙吡嗪在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：奶香 + 微苦 crema 铺展——"拿铁感"，咖啡苦被奶柔化但不消失。</p>
+<p class="l-fix">香精落点：奶底中调 + 可可 &lt;0.5%。甜度控制：甜 2——咖啡苦压甜。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：咖啡微苦 + 干净余味，苦香收尾压甜——余味是"espresso 杯底的苦香"，成人化。</p>
+<p class="l-fix">香精落点：可可微苦收尾。留香逻辑：咖啡 = 留香 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>咖啡苦是压甜锚点</b>：甜 2，靠苦香做成人化，连续抽吸不腻。</li>
+<li><b>用量 ≤2.5% 防糊芯</b>：咖啡类天然易积碳，包装标建议阻值 ≥0.8Ω。</li>
+<li><b>可加微量 WS-3（&lt;0.2%）做"冷萃"变体</b>：法国/意均允许，夏季增量。</li>
+<li><b>P0 国民款；与 TOB-CAFFE 共用咖啡香基</b>：L5 成本中枢。</li>
+</ul>
+<a class="backtop" href="#l5">↑ 返回顶部</a>
+</section>
+<section class="sku g4" id="v4-tir">
+<div class="sku-head"><span class="sku-code">V4 · TIR</span><h3>提拉米苏</h3><span class="sku-en">Tiramisù</span><span class="tag tag-ok">验证 · 经典 P1</span></div>
+<p class="sku-pos">风味定位：L5 咖啡甜品线建品牌经典款——Tiramisù 是全球第一的意大利甜点（文化符号级），咖啡 + 马斯卡彭 + 可可 + 手指饼的四重还原。本款靠"咖啡苦 + 可可苦"双压甜，成人化风险小，是品牌"意式甜点正统"的名片。与 N3 STR2 共用可可香基。P1 经典款。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 4 · 层次感 4 · 耐抽性 3</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>咖啡香基</td><td>主角</td><td>espresso，浸手指饼的咖啡酒</td><td>同 ESP ≤2.5%</td></tr>
+<tr><td>马斯卡彭<br><span style="color:#888">Mascarpone</span></td><td>连接味</td><td>乳清甜润，crema 的绵密</td><td>奶基底 &lt;2%</td></tr>
+<tr><td>可可粉</td><td>尾香</td><td>微苦，撒粉的苦韵</td><td>&lt;0.5%（与 STR2 同源）</td></tr>
+<tr><td>手指饼</td><td>底香</td><td>烘烤麦香，饼干体的"糕"感</td><td>烘烤麦香（2-乙酰基吡嗪）</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：咖啡 + 可可香先至——第一口"提拉米苏的咖啡层"，醇苦立现。</p>
+<p class="l-fix">香精落点：咖啡 + 可可同场。苦香在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：马斯卡彭奶香 + 手指饼甜润——"奶油层 + 饼干体"，甜润在口腔铺开。</p>
+<p class="l-fix">香精落点：奶底中调 + 烘烤麦香。甜度控制：甜 4——双苦压甜。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：可可微苦收尾，压甜不腻——余味是"可可粉的苦香"，干净。</p>
+<p class="l-fix">香精落点：可可尾韵收尾。成人化逻辑：双苦 = 压甜。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>提拉米苏是文化符号级还原</b>：品牌"意式甜点正统"名片，还原度必须 5。</li>
+<li><b>"咖啡苦 + 可可苦"双压甜</b>：成人化风险小，甜 4 不腻。</li>
+<li><b>与 N3 STR2 共用可可香基</b>：跨 L5 摊薄。</li>
+<li><b>P1 建品牌经典款</b>：预算次于 P0 但高于 P2 延展。</li>
+</ul>
+<a class="backtop" href="#l5">↑ 返回顶部</a>
+</section>
+<section class="sku g4" id="v6-sca">
+<div class="sku-head"><span class="sku-code">V6 · SCA</span><h3>咸焦糖</h3><span class="sku-en">Salted Caramel</span><span class="tag tag-ok">验证 · 电商高分 P0</span></div>
+<p class="sku-pos">风味定位：L5 咖啡甜品线电商高分款——甜 + 咸 + 黄油乳香三平衡，是甜品烟油"甜而不腻"的最佳实践（与法国 CBS 同逻辑）。海盐是灵魂，把"普通焦糖"升级为"记忆中的咸黄油糖"。丁二酮禁用于雾化液须替代（γ/δ-癸内酯 + 丁酸酯 + 香兰素），焦糖总香精 ≤4% 控糊芯。可 + WS-23 出冰感变体。P0 电商高分款。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 4 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>焦糖层<br><span style="color:#888">Caramel</span></td><td>主角</td><td>焦糖甜，Furaneol 焦甜 + 微苦焦香</td><td>乙基麦芽酚 + Furaneol，总 ≤4%</td></tr>
+<tr><td>黄油乳香<br><span style="color:#888">Butter Cream</span></td><td>连接味</td><td>黄油乳香，咸黄油糖的"醇"</td><td>丁二酮替代物（γ/δ-癸内酯 + 丁酸酯）</td></tr>
+<tr><td>海盐</td><td>平衡锚点</td><td>微咸压甜腻，放大甜感知</td><td>雾化液极难表达，用烤坚果咸香底模拟</td></tr>
+<tr><td>香草</td><td>连接味</td><td>醇厚，圆润收尾</td><td>香兰素 &lt;0.5%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：焦糖甜香炸开，<b>海盐咸感同步激活</b>——"咸先甜后"，第一口就区别于普通焦糖。</p>
+<p class="l-fix">香精落点：Furaneol + 乙基麦芽酚 + 极微量咸香修饰（烤坚果底 ≤0.5%）。咸感在前 0.5 秒是分水岭。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：黄油乳香 + 焦糖化层次充盈口腔——"咸黄油糖在嘴里化开"，奶香是焦糖的扩音器。</p>
+<p class="l-fix">香精落点：γ-癸内酯 + 丁酸酯 + 黄油香精（无二酮）中调。焦糖持续供香。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：香草 + 焦糖醇厚余味，海盐拖长留香、回甘不腻——"想再来一口"的关键。</p>
+<p class="l-fix">香精落点：香兰素 + 焦糖底收尾。甜度控制：甜 4 / 咸 4 对撞——不做 5 分甜。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>海盐是灵魂（无咸感 = 普通焦糖）</b>：雾化液无法直接加盐，用烤坚果/芝麻咸香底模拟，标准是"尝得出咸、说不出咸"。</li>
+<li><b>丁二酮禁用</b>：黄油乳香走 γ/δ-癸内酯 + 丁酸酯 + 香兰素复配，原料合规验证。</li>
+<li><b>焦糖总香精 ≤4% 控糊芯</b>：包装标建议阻值 ≥0.8Ω。</li>
+<li><b>可 + WS-23 出冰感变体</b>：与 L3 TOB-BISC 共用焦糖/烘烤香基。</li>
+<li><b>P0 电商高分款</b>：甜品线走量主力。</li>
+</ul>
+<a class="backtop" href="#l5">↑ 返回顶部</a>
+</section>
+<section class="sku g4" id="n3-str2">
+<div class="sku-head"><span class="sku-code">N3 · STR2</span><h3>巧克力碎</h3><span class="sku-en">Stracciatella</span><span class="tag tag-warn">经典延展 P2</span></div>
+<p class="sku-pos">风味定位：L5 咖啡甜品线意式 gelato 经典延展——Stracciatella 是意大利国民 gelato 味（香草基底 + 巧克力碎），比纯巧克力更"奶"更"轻"。可可克制（&lt;1%）防糊芯 + 化学感，与 V4 TIR 共用可可香基。P2 经典延展，填补"轻甜巧克力"空白。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 3 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>可可</td><td>主角</td><td>巧克力碎，可可粉香（非巧克力糖）</td><td>&lt;1% 克制</td></tr>
+<tr><td>牛奶基底</td><td>连接味</td><td>丝滑，gelato 的奶</td><td>奶基底 &lt;2%</td></tr>
+<tr><td>香草</td><td>尾香</td><td>微甜，vanilla gelato</td><td>微量 &lt;0.5%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：巧克力碎可可香——第一口"香草 gelato 上的巧克力屑"，比纯巧轻。</p>
+<p class="l-fix">香精落点：可可 &lt;1% 打头。可可粉香型，忌化学感。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：牛奶基底丝滑甜润——"gelato 的奶"，可可化在奶里。</p>
+<p class="l-fix">香精落点：奶底中调。甜度控制：甜 3——轻甜巧克力。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：可可微苦收尾——余味是"巧克力屑的余苦"，干净。</p>
+<p class="l-fix">香精落点：可可尾韵收尾。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>Stracciatella 是意国民 gelato 味</b>：文化认知强，还原度须 5。</li>
+<li><b>可可克制（&lt;1%）防糊芯 + 化学感</b>：用可可粉香型而非巧克力糖型。</li>
+<li><b>与 V4 TIR 共用可可香基</b>：跨 L5 摊薄。</li>
+<li><b>P2 经典延展</b>。</li>
+</ul>
+<a class="backtop" href="#l5">↑ 返回顶部</a>
+</section>
+<section class="sku g4" id="n4-can">
+<div class="sku-head"><span class="sku-code">N4 · CAN</span><h3>卡诺里</h3><span class="sku-en">Cannoli</span><span class="tag tag-warn">创新 · 空白 P2</span></div>
+<p class="sku-pos">风味定位：L5 咖啡甜品线西西里灵魂甜点空白款——Cannoli（酥皮 + ricotta 乳清 + 开心果）是西西里骄傲。Secret's Lab ITZAÀ「Cannoli + Pistachio + Cream」法市拿 5/5，验证"卡诺里 + 开心果 + 奶油"组合的需求。复用 L6 PIS 开心果香基，跨线摊薄；开心果过敏原强制标注。P2 高差异空白款。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 4 · 层次感 4 · 耐抽性 3</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>酥皮<br><span style="color:#888">Shell</span></td><td>主角</td><td>黄油酥壳，烘烤麦香</td><td>烘烤麦香（2-乙酰基吡嗪）</td></tr>
+<tr><td>ricotta 乳清</td><td>连接味</td><td>乳清香，微酸甜润</td><td>奶基底 + 微酸 &lt;2%</td></tr>
+<tr><td>开心果</td><td>尾香</td><td>开心果，卡诺里标志</td><td>PIS 同款香基 ≥2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：酥皮黄油香 + 开心果——第一口"咬开卡诺里"，酥 + 坚果立现。</p>
+<p class="l-fix">香精落点：烘烤麦香 + 开心果同场。开心果在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：ricotta 乳清香甜润——"奶油馅的乳清"，在口腔铺开。</p>
+<p class="l-fix">香精落点：奶底 + 微酸中调。甜度控制：甜 4。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：开心果余韵 + 奶香——余味是"开心果的干香"，留香 4。</p>
+<p class="l-fix">香精落点：开心果尾韵收尾。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>Secret's Lab ITZAÀ「Cannoli + Pistachio + Cream」法市 5/5 验证</b>：组合有跨市场口碑。</li>
+<li><b>复用 L6 PIS 开心果香基</b>：与 N1 PIS 跨线共用，摊薄坚果成本。</li>
+<li><b>开心果过敏原强制加粗标注</b>：EU 1169/2011 + 产线防交叉。</li>
+<li><b>P2 高差异空白款</b>：意式甜点正统 + 西西里骄傲，溢价空间大。</li>
+</ul>
+<a class="backtop" href="#l5">↑ 返回顶部</a>
+</section>
+</div>
+
+<!-- ===== L6 坚果 ===== -->
+<div class="group g5" id="l6">
+<div class="group-h"><span class="g-tag">L6 坚果</span><h2>Gourmet Nuts 坚果工坊</h2><span class="g-sub">风土骄傲 · 开心果现象 + 皮埃蒙特榛子 · 高溢价差异化</span></div>
+<section class="sku g5" id="n1-pis">
+<div class="sku-head"><span class="sku-code">N1 · PIS</span><h3>迪拜开心果</h3><span class="sku-en">Dubai Pistachio ⭐</span><span class="tag tag-warn">创新 · 爆款 P1</span></div>
+<p class="sku-pos">风味定位：L6 坚果工坊旗舰爆款——Dubai Chocolate（开心果 + 千丝酥）2025 社媒爆红引发全球开心果短缺，意大利 Bronte 开心果更是"风土骄傲"。将"复杂咀嚼感"的实体甜点转化为"雾化体验"：开心果酱主导 + 黄油烤 Kataifi 面丝（脆感联觉）+ 芝麻酱 Tahini（微苦土质中和甜腻）+ 牛奶巧克力外壳（辅助底香）。与 v3.1 调香卡同频复用；建议作意大利矩阵旗舰锚点。开心果过敏原强制标注。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 5 · 层次感 4 · 耐抽性 3</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>开心果酱<br><span style="color:#888">Pistachio Cream</span></td><td>绝对主角</td><td>浓郁、丝滑、带高级植物坚果香的甜味——灵魂在内馅而非巧克力</td><td>主味 ≥2.5% 起调，油脂型烤开心果香精</td></tr>
+<tr><td>黄油烤 Kataifi 面丝<br><span style="color:#888">Toasted Knafeh</span></td><td>酥感来源</td><td>浓烈黄油香 + 烘烤麦香（类烤饼干/烤麦片）——"咀嚼脆感"的香气指纹</td><td>黄油 + 烘烤麦香复配，中调唤醒"脆"的联觉</td></tr>
+<tr><td>芝麻酱 Tahini</td><td>秘密武器</td><td>微苦 + 深沉土质坚果香——中和甜腻，让整体"立起来"</td><td>熟芝麻香精 0.5-1%，前调即出现</td></tr>
+<tr><td>牛奶巧克力外壳<br><span style="color:#888">Milk Chocolate</span></td><td>辅助底香</td><td>顺滑奶香 + 可可基底，包裹内馅</td><td>仅作辅助底香 ≤2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：浓郁开心果 + <b>微咸熟芝麻香</b>瞬间抓住味蕾——Tahini 的咸香让第一口区别于市面一切"甜腻坚果味"，高级感直接拉满。</p>
+<p class="l-fix">香精落点：烤开心果 ≥2.5% + 熟芝麻 0.5-1%。开心果须带略青涩 + 油脂香（忌杏仁露感）。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：黄油烘焙 + 丝滑奶香——主角转为烘焙类：黄油 + 烤麦片的吡嗪类模拟"酥脆面丝"在咀嚼时的黄油麦香，牛奶巧克力奶味作桥梁连接。</p>
+<p class="l-fix">香精落点：黄油 1-1.5% + 烤麦片（2-乙酰基吡嗪）0.5% + 牛奶巧克力 1-1.5%。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：顺滑可可 + 甜咸交织——呼出时牛奶巧克力可可占据主导，余味留喉：开心果 + 可可 + 微量芝麻醇厚混合。</p>
+<p class="l-fix">香精落点：可可底香收尾。甜度控制：<b>尾调不能死甜</b>——芝麻微苦 + 微咸压住保耐抽（甜 5 的前提是苦底 + 咸香）。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>"脆感"的雾化表达</b>：电子烟无法传物理酥脆，须"黄油 + 烤麦片"复配唤醒"吃酥脆烘焙物"联觉——成败第一工程。</li>
+<li><b>巧克力必须克制</b>：易廉价/化学味/糊芯，以"开心果 + 黄油烘焙"为主角，巧克力 ≤2%。</li>
+<li><b>芝麻酱是护城河</b>：Tahini 微苦土质是"迪拜感"核心，0.5-1% 盲测微调。</li>
+<li><b>甜度 5 用芝麻苦底 + 微咸压住保耐抽</b>：耐抽仅 3，需控量。</li>
+<li><b>开心果过敏原强制加粗标注</b>：EU 1169/2011 + 产线防交叉。</li>
+<li><b>可出冰感变体</b>；建议作意大利矩阵旗舰锚点，与 v3.1 调香卡同频。</li>
+</ul>
+<a class="backtop" href="#l6">↑ 返回顶部</a>
+</section>
+<section class="sku g5" id="n2-gia">
+<div class="sku-head"><span class="sku-code">N2 · GIA</span><h3>榛子可可</h3><span class="sku-en">Gianduia &amp; Hazelnut</span><span class="tag tag-warn">创新 · 国民 P1</span></div>
+<p class="sku-pos">风味定位：L6 坚果工坊皮埃蒙特骄傲——Gianduia（榛子 + 可可）是皮埃蒙特国民巧克力，与 Bronte 开心果并列"意大利坚果双骄"。praliné（焦糖榛子一体）必须"焦糖裹榛子"而非分开堆叠，用烤香型榛子（2-乙酰基吡嗪）+ 牛奶可可 ≤2% + crème 基底。与 TOB-PRAL 共用榛子香基。榛子过敏原强制标注。P1 国民款。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 3 · 层次感 4 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>焦糖榛子 praliné<br><span style="color:#888">Praliné</span></td><td>主角</td><td>焦糖榛子一体，烤香 + 焦糖 1:1 研磨的酱感</td><td>烤榛子 + 焦糖 1:1，优先香精厂 praliné 整酱</td></tr>
+<tr><td>牛奶可可</td><td>连接味</td><td>丝滑，Gianduia 的奶</td><td>≤2%</td></tr>
+<tr><td>crème 基底</td><td>尾香</td><td>奶油，醇厚</td><td>奶基底 &lt;2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：烤榛子香 + 可可微苦<b>同步释放</b>——praliné 一体感，第一口"焦糖裹榛子"，区别于"榛子 + 焦糖"两个味道。</p>
+<p class="l-fix">香精落点：praliné 整酱 ≥2%（拆开调：烤榛子 1.5% + 焦糖 1%）。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：牛奶可可 + 奶油丝滑——"咬到榛子"的联觉，坚果醇在口腔铺开。</p>
+<p class="l-fix">香精落点：可可 ≤2% + 奶底中调。甜度控制：甜 3——榛子醇压甜。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：榛果醇厚余味、可可微苦回甘——余味是"刚嚼完一把烤榛子"，留香 4。</p>
+<p class="l-fix">香精落点：烤香榛子尾韵收尾。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>praliné 必须"焦糖裹榛子"一体</b>：分开调 = 两个味道打架；优先香精厂 praliné 成品，次选同源复配。</li>
+<li><b>榛子用烤香型（2-乙酰基吡嗪）</b>：含吡嗪的烤榛子，非生榛子/榛子糖浆。</li>
+<li><b>过敏原强制加粗标注</b>：榛子属 EU 14 类 + 产线防交叉。</li>
+<li><b>可可克制防糊芯</b>：≤2%，可可粉香型。</li>
+<li><b>与 TOB-PRAL 共用榛子香基</b>：跨 L3/L6 摊薄。</li>
+</ul>
+<a class="backtop" href="#l6">↑ 返回顶部</a>
+</section>
+</div>
+
+<!-- ===== L7 草本餐后酒 ===== -->
+<div class="group g6" id="l7">
+<div class="group-h"><span class="g-tag">L7 草本</span><h2>Erbe &amp; Liquori 草本餐后酒</h2><span class="g-sub">成人化低甜 · 餐后场景 · 限味保底 · 成熟空白</span></div>
+<section class="sku g6" id="v3-liq">
+<div class="sku-head"><span class="sku-code">V3 · LIQ</span><h3>甘草</h3><span class="sku-en">Liquirizia</span><span class="tag tag-ok">验证 · 意国民 P0</span></div>
+<p class="sku-pos">风味定位：L7 草本餐后酒线意大利率先铺货款——Liquirizia（甘草）是意大利国民草本味，高还原高耐抽，常作连接味混搭。铵甘草提取物型清甜药香，蜂蜜甜平衡，标志性强但易"药感过重"。成人化低风险，限味预案保底品类。P0 率先铺货。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 0 · 留香 4 · 甜度 3 · 层次感 2 · 耐抽性 5</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>甘草精<br><span style="color:#888">Licorice</span></td><td>主角</td><td>清甜药香，铵甘草提取物的天然甜</td><td>铵甘草提取物型，忌"中药感"</td></tr>
+<tr><td>蜂蜜甜</td><td>连接味</td><td>甜润，柔化药香锐度</td><td>蜂蜜香基 &lt;1%</td></tr>
+<tr><td>香草</td><td>尾香</td><td>连接，圆润</td><td>微量 &lt;0.3%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：甘草清甜药香<b>先声夺人</b>——标志性强，第一口"意式甘草糖"，国民认知秒认。</p>
+<p class="l-fix">香精落点：铵甘草提取打头。药香在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：蜂蜜甜 + 淡淡香草托底——"甘草糖的甜润"，药香被柔化。</p>
+<p class="l-fix">香精落点：蜂蜜中调 + 香草。甜度控制：甜 3——蜂蜜平衡药感。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：草本余韵干净、回甘不腻——余味是"甘草的根香"，留香 4。</p>
+<p class="l-fix">香精落点：甘草尾韵收尾。耐抽逻辑：低甜 + 草本 = 耐抽 5。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>标志性强但易"药感过重"</b>：甜度靠蜂蜜平衡，铵甘草选"清甜"型而非"中药"型。</li>
+<li><b>常作连接味混搭</b>：与咖啡/甜品线天然桥接，提升连带。</li>
+<li><b>P0 意大利率先铺货款</b>：限味预案成人化低风险，保底品类。</li>
+<li><b>过敏原</b>：甘草非 EU 14 类，但建议标注"含甘草"提示。</li>
+</ul>
+<a class="backtop" href="#l7">↑ 返回顶部</a>
+</section>
+<section class="sku g6" id="n5-lim">
+<div class="sku-head"><span class="sku-code">N5 · LIM</span><h3>柠檬利口</h3><span class="sku-en">Limoncello</span><span class="tag tag-warn">创新 · 成人 P1</span></div>
+<p class="sku-pos">风味定位：L7 草本餐后酒线成人向款——Limoncello 是意大利"国饮级 digestif"（Amalfi/Sorrento IGP 柠檬），餐后酒场景天然低甜成人化，是成熟用户空白。选"果皮 + 果肉"复合（纯 citral = 廉价洗洁精感），前酸后甜节奏，天然柠檬烯需加抗氧化剂。与 V5 CIT 共用柑橘香基。P1 成人向创新。</p>
+<p class="six-dim">六维定标：还原度 5 · 凉感 1 · 留香 4 · 甜度 3 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>柠檬凝乳<br><span style="color:#888">Lemon Curd</span></td><td>主角</td><td>明亮酸香，citral + 柠檬皮的皮香</td><td>citral + 柠檬皮复合，忌洗洁精感</td></tr>
+<tr><td>烈酒香</td><td>连接味</td><td>利口感，餐后酒意象</td><td>&lt;0.3%（酒香香精，非酒精）</td></tr>
+<tr><td>淡奶油</td><td>尾香</td><td>托底，柔化酸锐</td><td>淡奶油 &lt;1%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：柠檬皮明亮酸香 + <b>极轻凉意</b>入口即醒——"冰镇 Limoncello 第一口"，酸先到、凉轻触。</p>
+<p class="l-fix">香精落点：柠檬皮 + citral 复合打头 + 极轻凉。皮香在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：柠檬凝乳甜酸 + 淡淡酒香（利口感）——"餐后柠檬酒"，酸甜在口腔平衡。</p>
+<p class="l-fix">香精落点：柠檬凝乳中调 + 烈酒香 &lt;0.3%。甜度控制：甜 3——前酸后甜节奏。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：微酸余味 + 清爽收束，不黏腻——余味是"柠檬皮的淡香"，成人化。</p>
+<p class="l-fix">香精落点：柠檬尾韵收尾。耐抽逻辑：低甜 + 酸 = 耐抽 4。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>选"果皮 + 果肉"复合</b>：纯 citral = 廉价洗洁精感；加柠檬烯（皮香）才高级。</li>
+<li><b>前酸后甜节奏感</b>：酸 4 / 甜 3 对撞，酸是防腻锚点。</li>
+<li><b>成人向低甜填补成熟用户空白</b>：餐后酒场景，非果冰青少年向。</li>
+<li><b>天然柠檬烯需加抗氧化剂</b>：防氧化变哈味，瓶装避光。</li>
+<li><b>与 V5 CIT 共用柑橘香基</b>：citrus 家族跨 LIM/CIT 摊薄。</li>
+</ul>
+<a class="backtop" href="#l7">↑ 返回顶部</a>
+</section>
+<section class="sku g6" id="v5-cit">
+<div class="sku-head"><span class="sku-code">V5 · CIT</span><h3>地中海柑橘</h3><span class="sku-en">Mediterranean Citrus</span><span class="tag tag-ok">验证 · 经典 P1</span></div>
+<p class="sku-pos">风味定位：L7 草本餐后酒线经典柑橘款——Amalfi 柠檬 / 西西里血橙的地中海产地自豪，低甜成人柑橘。与 LIM 同属 citrus 家族共用香基，是"产地自豪"溢价来源；微苦橙皮苷做平衡锚点，极轻凉可选。P1 经典款。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 2 · 留香 3 · 甜度 3 · 层次感 3 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>柠檬 / 血橙复合</td><td>主角</td><td>柑橘明亮，血橙的"红"甜 + 柠檬的"亮"酸</td><td>果皮 + 果肉复合 ≥2%</td></tr>
+<tr><td>微苦（橙皮苷）</td><td>平衡锚点</td><td>微苦皮感，成人化</td><td>橙皮苷感，做苦不甜</td></tr>
+<tr><td>极轻凉</td><td>可选</td><td>清爽</td><td>可选 WS-23 &lt;0.2%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：柑橘明亮酸香——"西西里血橙第一口"，皮香 + 果肉甜先到。</p>
+<p class="l-fix">香精落点：柠檬/血橙复合 ≥2% 打头。皮香在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：果肉甜润 + 微苦皮——"橙子的甜裹着皮的苦"，成人化层次。</p>
+<p class="l-fix">香精落点：果肉中调 + 橙皮苷苦。甜度控制：甜 3——苦做平衡锚点。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：清爽收束，不黏腻——余味是"柑橘皮的淡苦香"，干净。</p>
+<p class="l-fix">香精落点：极轻凉可选收尾。耐抽逻辑：低甜 + 微苦 = 耐抽 4。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>产地自豪是信任与溢价来源</b>：Amalfi/Sorrento IGP、西西里血橙，包装打"Mediterranean Citrus"。</li>
+<li><b>低甜成人柑橘</b>：与 LIM 同属 citrus 家族可共用香基。</li>
+<li><b>P1 经典款</b>：限味预案下成人化低风险。</li>
+<li><b>天然柠檬烯加抗氧化剂</b>：防氧化。</li>
+</ul>
+<a class="backtop" href="#l7">↑ 返回顶部</a>
+</section>
+<section class="sku g6" id="x1-ama">
+<div class="sku-head"><span class="sku-code">X1 · AMA</span><h3>草本苦</h3><span class="sku-en">Amaro / Chinotto</span><span class="tag tag-no">实验 · 前瞻 实验</span></div>
+<p class="sku-pos">风味定位：L7 草本餐后酒线实验前瞻款——Amaro / Chinotto 是意国民饮料（草本苦酒 / 苦柑橘汽水），但雾化罕见。"低甜有性格"填补年轻果冰之外的成人空白。gentian/橙皮/茴香复合草本苦，微甜托底，天然接 LIQ 甘草与 LIM 柑橘。先小批量验证口碑再放量。</p>
+<p class="six-dim">六维定标：还原度 4 · 凉感 0 · 留香 4 · 甜度 1 · 层次感 4 · 耐抽性 4</p>
+<h4>一、原版核心风味拆解</h4>
+<table class="decon">
+<tr><th>配料</th><th>角色</th><th>香气特征</th><th>雾化转化</th></tr>
+<tr><td>草本苦<br><span style="color:#888">Herbal Bitters</span></td><td>主角</td><td>复杂草本，gentian 的苦 + 茴香的甜香 + 橙皮的亮</td><td>gentian/橙皮/茴香复合提取</td></tr>
+<tr><td>Chinotto 苦柑橘</td><td>连接味</td><td>苦柑橘，意国民汽水意象</td><td>Chinotto 香基</td></tr>
+<tr><td>微甜托底</td><td>平衡锚点</td><td>微甜，柔化苦锐</td><td>&lt;0.5%</td></tr>
+</table>
+<h4>二、电子烟香气分层设计（Top / Mid / Base）</h4>
+<div class="layer">
+<div class="l-head">前调 Top · 入口第一印象</div>
+<p class="l-sense">嗅觉体验：草本苦香 + 柑橘皮——"一口 Amaro"，苦先到、亮在后，成人化立现。</p>
+<p class="l-fix">香精落点：草本复合 + Chinotto 同场。苦在前调立现。</p>
+</div>
+<div class="layer">
+<div class="l-head">中调 Mid · 口腔饱满度</div>
+<p class="l-sense">嗅觉体验：复杂草本层次（茴香/甘草/橙皮）——"草本在口腔展开"，比单一苦更有戏。</p>
+<p class="l-fix">香精落点：草本中调持续。甜度控制：甜 1——纯苦成人化。</p>
+</div>
+<div class="layer">
+<div class="l-head">尾调 Base · 呼出与余味</div>
+<p class="l-sense">嗅觉体验：微苦回甘，成人化收束——余味是"草本的余苦"，留香 4。</p>
+<p class="l-fix">香精落点：草本尾韵收尾。耐抽逻辑：低甜 + 苦 = 耐抽 4。</p>
+</div>
+<h4>三、研发与调香难点提示</h4>
+<ul class="tips">
+<li><b>Amaro/Chinotto 是意国民饮料但雾化罕见</b>：差异化强但认知需教育，先小批量验证。</li>
+<li><b>"低甜有性格"填补年轻果冰外空白</b>：成熟用户/成人场景。</li>
+<li><b>实验前瞻</b>：先口碑验证再放量，不占 P0/P1 预算。</li>
+<li><b>天然接 LIQ 甘草与 LIM 柑橘</b>：可作成人化矩阵补位。</li>
+</ul>
+<a class="backtop" href="#l7">↑ 返回顶部</a>
+</section>
+</div>
+
+<footer>
+本手册由 e-cig-flavor-strategy 工作流生成 · 综合版（22 SKU / 7 故事线）· 配套《意大利电子烟口味趋势调研.html》（v3.0 四层漏斗）· 量产前以 GC-MS/HPLC 实测 + TPD 通报 + 合规复核为准。<br>
+工艺红线速查：巧克力 ≤2% · 咖啡 ≤2.5% · 焦糖 ≤4% · 坚果 ≤3% · 奶油 ≤2% · 通用甜味修饰 ≤1%；丁二酮/乙偶姻/2,3-戊二酮禁用（替代：乙基麦芽酚+Furaneol / γ-δ 癸内酯）；开心果/榛子/杏仁 EU 14 类加粗标注；含尼古丁烟油意大利线上禁售、pod ≤2ml、瓶 ≤10ml、尼古丁 ≤20mg/ml。
+</footer>
+
+</div>
+</body>
+</html>
